@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Tutor Provide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-blue-50 to-purple-50 min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-800 text-white transform transition-transform duration-300 ease-in-out z-50 lg:translate-x-0">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-6">
+                <img src="/placeholder.svg?height=50&width=50" alt="Logo" class="w-12 h-12 rounded-full">
+                <div>
+                    <h1 class="font-bold text-lg">Tutor Bangladesh</h1>
+                </div>
+            </div>
+            <div class="bg-blue-500/30 rounded-lg p-3 mb-6">
+                <p class="text-sm text-blue-100">Guardian ID : <span class="text-orange-300 font-semibold">G-15100</span></p>
+            </div>
+        </div>
+
+        <nav class="px-3">
+            <a href="guardian-dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-dashboard-line text-xl"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="guardian-tutor-request.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-file-list-3-line text-xl"></i>
+                <span class="font-medium">Tutor Request</span>
+            </a>
+            <a href="guardian-profile.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-user-settings-line text-xl"></i>
+                <span class="font-medium">Profile Setting</span>
+            </a>
+            <a href="guardian-feedback.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 text-white mb-2">
+                <i class="ri-feedback-line text-xl"></i>
+                <span class="font-medium">Feedback</span>
+            </a>
+            <a href="guardian-notifications.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-notification-3-line text-xl"></i>
+                <span class="font-medium">Notifications</span>
+                <span class="ml-auto bg-orange-500 text-white text-xs px-2 py-1 rounded-full">0</span>
+            </a>
+            <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-chat-3-line text-xl"></i>
+                <span class="font-medium">Live Chat</span>
+            </a>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+            <div class="bg-blue-500/20 rounded-lg p-4 flex items-center gap-3">
+                <img src="/placeholder.svg?height=50&width=50" alt="Profile" class="w-12 h-12 rounded-full border-2 border-blue-300">
+                <div class="flex-1">
+                    <p class="font-semibold">Nahian</p>
+                    <p class="text-xs text-blue-200">ID: G-15100</p>
+                    <a href="guardian-profile.html" class="text-xs text-blue-300 hover:text-white">Profile</a>
+                </div>
+                <button class="text-red-300 hover:text-red-400">
+                    <i class="ri-logout-box-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-30">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center gap-4">
+                    <button id="menuToggle" class="lg:hidden text-gray-600 hover:text-blue-600">
+                        <i class="ri-menu-line text-2xl"></i>
+                    </button>
+                    <button onclick="history.back()" class="text-orange-500 hover:text-orange-600">
+                        <i class="ri-arrow-left-line text-2xl"></i>
+                    </button>
+                    <div>
+                        <a href="guardian-dashboard.html" class="text-blue-600 hover:underline text-sm">Dashboard</a>
+                    </div>
+                </div>
+                <button class="relative text-gray-600 hover:text-blue-600">
+                    <i class="ri-notification-3-line text-2xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Feedback Content -->
+        <div class="p-6">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <!-- Header with Title and Add Button -->
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Feed back</h2>
+                    <button onclick="openAddFeedbackModal()" class="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition-shadow flex items-center gap-2">
+                        <i class="ri-add-line text-xl"></i>
+                        Add Feedback
+                    </button>
+                </div>
+
+                <!-- Filter -->
+                <div class="mb-6">
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Select status</option>
+                        <option>Pending</option>
+                        <option>Approved</option>
+                        <option>Rejected</option>
+                    </select>
+                </div>
+
+                <!-- Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Ratting</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">FeedBack Details</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Status</th>
+                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                                    <i class="ri-feedback-line text-6xl text-gray-300 mb-4"></i>
+                                    <p class="text-lg">No feedback available</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Feedback Modal -->
+    <div id="addFeedbackModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Add Feedback</h3>
+                <button onclick="closeAddFeedbackModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="ri-close-line text-2xl"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitFeedback(event)" class="space-y-6">
+                <!-- Star Rating -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Rating:</label>
+                    <div class="flex gap-2 justify-center">
+                        <button type="button" onclick="setRating(1)" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition-colors">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button type="button" onclick="setRating(2)" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition-colors">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button type="button" onclick="setRating(3)" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition-colors">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button type="button" onclick="setRating(4)" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition-colors">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button type="button" onclick="setRating(5)" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition-colors">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                    </div>
+                    <input type="hidden" id="ratingValue" value="0">
+                </div>
+
+                <!-- Feedback Details -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Feedback Details</label>
+                    <textarea id="feedbackDetails" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your feedback here..." required></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow">
+                    Submit Feedback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const menuToggle = document.getElementById('menuToggle');
+        const addFeedbackModal = document.getElementById('addFeedbackModal');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        if (window.innerWidth < 1024) {
+            sidebar.classList.add('-translate-x-full');
+        }
+
+        function openAddFeedbackModal() {
+            addFeedbackModal.classList.remove('hidden');
+            document.getElementById('ratingValue').value = '0';
+            document.getElementById('feedbackDetails').value = '';
+            updateStars(0);
+        }
+
+        function closeAddFeedbackModal() {
+            addFeedbackModal.classList.add('hidden');
+        }
+
+        function setRating(rating) {
+            document.getElementById('ratingValue').value = rating;
+            updateStars(rating);
+        }
+
+        function updateStars(rating) {
+            const stars = document.querySelectorAll('.star-btn');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-gray-300');
+                    star.classList.add('text-yellow-400');
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            const rating = document.getElementById('ratingValue').value;
+            const feedback = document.getElementById('feedbackDetails').value;
+
+            if (rating === '0') {
+                alert('Please select a rating');
+                return;
+            }
+
+            if (!feedback.trim()) {
+                alert('Please enter feedback details');
+                return;
+            }
+
+            // Here you would typically send the data to your server
+            console.log('Rating:', rating);
+            console.log('Feedback:', feedback);
+
+            alert('Feedback submitted successfully!');
+            closeAddFeedbackModal();
+        }
+    </script>
+</body>
+</html>

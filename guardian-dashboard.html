@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian Dashboard - Tutor Provide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-blue-50 to-purple-50 min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-800 text-white transform transition-transform duration-300 ease-in-out z-50 lg:translate-x-0">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-6">
+                <img src="/placeholder.svg?height=50&width=50" alt="Logo" class="w-12 h-12 rounded-full">
+                <div>
+                    <h1 class="font-bold text-lg">Tutor Bangladesh</h1>
+                </div>
+            </div>
+            <div class="bg-blue-500/30 rounded-lg p-3 mb-6">
+                <p class="text-sm text-blue-100">Guardian ID : <span class="text-orange-300 font-semibold">G-15100</span></p>
+            </div>
+        </div>
+
+        <nav class="px-3">
+            <a href="guardian-dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 text-white mb-2">
+                <i class="ri-dashboard-line text-xl"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="guardian-tutor-request.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-file-list-3-line text-xl"></i>
+                <span class="font-medium">Tutor Request</span>
+            </a>
+            <a href="guardian-profile.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-user-settings-line text-xl"></i>
+                <span class="font-medium">Profile Setting</span>
+            </a>
+            <a href="guardian-feedback.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-feedback-line text-xl"></i>
+                <span class="font-medium">Feedback</span>
+            </a>
+            <a href="guardian-notifications.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-notification-3-line text-xl"></i>
+                <span class="font-medium">Notifications</span>
+                <span class="ml-auto bg-orange-500 text-white text-xs px-2 py-1 rounded-full">0</span>
+            </a>
+            <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-chat-3-line text-xl"></i>
+                <span class="font-medium">Live Chat</span>
+            </a>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+            <div class="bg-blue-500/20 rounded-lg p-4 flex items-center gap-3">
+                <img src="/placeholder.svg?height=50&width=50" alt="Profile" class="w-12 h-12 rounded-full border-2 border-blue-300">
+                <div class="flex-1">
+                    <p class="font-semibold">Nahian</p>
+                    <p class="text-xs text-blue-200">ID: G-15100</p>
+                    <a href="guardian-profile.html" class="text-xs text-blue-300 hover:text-white">Profile</a>
+                </div>
+                <button class="text-red-300 hover:text-red-400">
+                    <i class="ri-logout-box-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-30">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center gap-4">
+                    <button id="menuToggle" class="lg:hidden text-gray-600 hover:text-blue-600">
+                        <i class="ri-menu-line text-2xl"></i>
+                    </button>
+                    <div>
+                        <a href="guardian-dashboard.html" class="text-blue-600 hover:underline text-sm">Dashboard</a>
+                        <span class="text-gray-400 mx-2">•</span>
+                        <span class="text-gray-600 text-sm">Guardian Dashboard</span>
+                    </div>
+                </div>
+                <button class="relative text-gray-600 hover:text-blue-600">
+                    <i class="ri-notification-3-line text-2xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-6">
+            <!-- Video Button & Need Tutor Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+               
+                <a href="guardian-tutor-request.html" class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <img src="/placeholder.svg?height=60&width=60" alt="Tutor" class="w-16 h-16">
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">Need Tutor?</h3>
+                            <p class="text-sm text-gray-600">Submit a Tutor Request Here</p>
+                        </div>
+                    </div>
+                    <i class="ri-arrow-right-line text-3xl text-orange-500 group-hover:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Status Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <!-- Posted Tuition -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="bg-cyan-100 p-3 rounded-lg">
+                            <i class="ri-file-list-3-line text-2xl text-cyan-600"></i>
+                        </div>
+                        <span class="text-3xl font-bold text-cyan-600">0</span>
+                    </div>
+                    <p class="text-gray-600 font-medium">Posted Tuition</p>
+                </div>
+
+                <!-- Processing -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="bg-purple-100 p-3 rounded-lg">
+                            <i class="ri-loader-4-line text-2xl text-purple-600"></i>
+                        </div>
+                        <span class="text-3xl font-bold text-purple-600">0</span>
+                    </div>
+                    <p class="text-gray-600 font-medium">Processing</p>
+                </div>
+
+                <!-- Shortlisted -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="bg-pink-100 p-3 rounded-lg">
+                            <i class="ri-bookmark-line text-2xl text-pink-600"></i>
+                        </div>
+                        <span class="text-3xl font-bold text-pink-600">0</span>
+                    </div>
+                    <p class="text-gray-600 font-medium">Shortlisted</p>
+                </div>
+
+                <!-- Appointed -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="bg-orange-100 p-3 rounded-lg">
+                            <i class="ri-user-star-line text-2xl text-orange-600"></i>
+                        </div>
+                        <span class="text-3xl font-bold text-orange-600">0</span>
+                    </div>
+                    <p class="text-gray-600 font-medium">Appointed</p>
+                </div>
+
+                <!-- Confirmed -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="bg-green-100 p-3 rounded-lg">
+                            <i class="ri-checkbox-circle-line text-2xl text-green-600"></i>
+                        </div>
+                        <span class="text-3xl font-bold text-green-600">0</span>
+                    </div>
+                    <p class="text-gray-600 font-medium">Confirmed</p>
+                </div>
+
+                <!-- Cancelled -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="bg-red-100 p-3 rounded-lg">
+                            <i class="ri-close-circle-line text-2xl text-red-600"></i>
+                        </div>
+                        <span class="text-3xl font-bold text-red-600">0</span>
+                    </div>
+                    <p class="text-gray-600 font-medium">Cancelled</p>
+                </div>
+
+                <!-- Demo Class -->
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="bg-orange-100 p-3 rounded-lg">
+                            <i class="ri-presentation-line text-2xl text-orange-600"></i>
+                        </div>
+                        <span class="text-3xl font-bold text-orange-600">0</span>
+                    </div>
+                    <p class="text-gray-600 font-medium">Demo Class</p>
+                </div>
+            </div>
+
+            <!-- Your Activity Section -->
+            <div class="bg-white rounded-xl p-6 shadow-md mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Your Activity</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Profile Complete -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border border-blue-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="bg-blue-500 text-white px-3 py-1 rounded text-sm font-semibold">18.75%</div>
+                            <i class="ri-user-line text-2xl text-blue-600"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-1">Profile complete</p>
+                        <p class="text-orange-500 font-semibold">18.75%</p>
+                    </div>
+
+                    <!-- Verify -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border border-blue-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="ri-shield-check-line text-3xl text-blue-600"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-1">Verify</p>
+                        <p class="text-orange-500 font-semibold text-sm">Your Profile is not verified</p>
+                    </div>
+
+                    <!-- Premium -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4 border border-orange-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="ri-vip-crown-line text-3xl text-orange-600"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-1">Premium</p>
+                        <p class="text-orange-500 font-semibold text-sm">Profile is not premium yet</p>
+                    </div>
+
+                    <!-- Member Since -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border border-green-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i class="ri-calendar-check-line text-3xl text-green-600"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-1">Member since</p>
+                        <p class="text-orange-500 font-semibold">October 24, 2025</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Tutors Section -->
+            <div class="bg-white rounded-xl p-6 shadow-md">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Nearby Tutors</h2>
+                <div class="flex items-center justify-between bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-6 border border-orange-200">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-4xl font-bold text-gray-800">0</span>
+                            <span class="text-gray-600">tutors</span>
+                        </div>
+                        <p class="text-gray-600">in your nearest area.</p>
+                        <button class="mt-3 text-orange-600 font-semibold hover:underline">Nearby Tutors</button>
+                    </div>
+                    <i class="ri-map-pin-line text-6xl text-orange-500"></i>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const menuToggle = document.getElementById('menuToggle');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Close sidebar on mobile when window is resized to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Initialize sidebar state on mobile
+        if (window.innerWidth < 1024) {
+            sidebar.classList.add('-translate-x-full');
+        }
+    </script>
+</body>
+</html>

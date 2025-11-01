@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Tutor Provide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.0.0/remixicon.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-green-50">
+        <!-- Mobile Navbar -->
+  <div class="md:hidden flex items-center justify-between p-2 bg-white shadow">
+
+    <button id="menu-btn" class="text-2xl text-gray-600 focus:outline-none absolute top-5 z-40">
+      <i class="ri-menu-line"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="fixed md:static top-0 left-0 w-64 bg-white shadow-lg h-full overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+    <div class="p-6">
+      <!-- Logo + Info -->
+      <div class="flex items-center gap-2 mb-8">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+          <i class="ri-book-open-line text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-gray-800">Tutor</h1>
+          <p class="text-xs text-gray-500">Bangladesh</p>
+        </div>
+      </div>
+
+      <!-- Tutor ID -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4 mb-6">
+        <p class="text-sm text-gray-600 mb-2">Tutor ID</p>
+        <p class="font-bold text-blue-600 mb-3">T-15184</p>
+        <span class="inline-block bg-gray-800 text-white text-xs px-3 py-1 rounded-full">Inactive</span>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+          <i class="ri-dashboard-line text-lg"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="tutor-posts.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-file-list-line text-lg"></i>
+          <span>Posted Tuition</span>
+        </a>
+        <a href="Payments.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-wallet-line text-lg"></i>
+          <span>Payments</span>
+        </a>
+        <a href="profile-tutor.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-user-settings-line text-lg"></i>
+          <span>Profile Setting</span>
+        </a>
+        <a href="feedback.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-feedback-line text-lg"></i>
+          <span>Feedback</span>
+        </a>
+        <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-chat-3-line text-lg"></i>
+          <span>Live Chat</span>
+        </a>
+      </nav>
+
+      <!-- Footer Profile -->
+      <div class="mt-8 pt-6 border-t">
+        <div class="bg-blue-50 rounded-lg p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">N</div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Nahian Lab</p>
+              <p class="text-xs text-gray-500">ID: T-15184</p>
+            </div>
+          </div>
+          <a href="#" class="text-blue-600 text-sm font-medium hover:text-blue-700">View Profile →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay (for mobile) -->
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 hidden z-40"></div>
+
+  
+    <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+  </script>
+       <!DOCTYPE html>
+
+
+    <script>
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.remove('hidden');
+        }
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+        }
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            if (input.type === "password") input.type = "text";
+            else input.type = "password";
+        }
+    </script>
+
+
+        <!-- Main Content --> <div class="flex-1 overflow-y-auto"> <!-- Header --> <div class="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex justify-between items-center sticky top-0 z-20"> <div class="flex items-center gap-2 text-gray-600 text-sm md:text-base flex-wrap"> <a href="dashboard.html" class="hover:text-blue-600">Dashboard</a> <i class="ri-arrow-right-s-line"></i> <span class="text-gray-400">Tutor Profile Update</span> </div> <button class="relative p-2 text-gray-600 hover:text-blue-600"> <i class="ri-notification-line text-2xl"></i> <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span> </button> </div> <!-- Content --> <div class="p-4 md:p-8"> <!-- Back Button --> <a href="profile-tutor.html" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6"> <i class="ri-arrow-left-line"></i> <span>Back</span> </a> <!-- Tabs --> <div class="bg-white rounded-lg shadow-md p-6 mb-8"> <div class="flex flex-wrap gap-4 md:gap-8 border-b border-gray-200"> <button onclick="switchTab('personal')" class="tab-btn active pb-4 font-semibold text-blue-600 border-b-2 border-blue-600 flex items-center gap-2"> <i class="ri-user-line text-xl"></i> Personal Information </button> <button onclick="switchTab('educational')" class="tab-btn pb-4 font-semibold text-gray-600 hover:text-blue-600 flex items-center gap-2"> <i class="ri-book-line text-xl"></i> Educational Information </button> <button onclick="switchTab('tuition')" class="tab-btn pb-4 font-semibold text-gray-600 hover:text-blue-600 flex items-center gap-2"> <i class="ri-file-list-line text-xl"></i> Tuition Information </button> <button onclick="switchTab('identification')" class="tab-btn pb-4 font-semibold text-gray-600 hover:text-blue-600 flex items-center gap-2"> <i class="ri-id-card-line text-xl"></i> Identification Information </button> </div> <!-- Progress Bar --> <div class="mt-6"> <div class="flex items-center justify-between mb-2"> <span class="text-sm font-semibold text-gray-700">Profile Completion</span> <span class="text-sm font-semibold text-orange-600">16%</span> </div> <div class="w-full bg-gray-200 rounded-full h-2"> <div class="bg-orange-500 h-2 rounded-full" style="width: 16%"></div> </div> </div> </div> <!-- Tabs Content --> <div id="personal-tab" class="tab-content"> <div class="bg-white rounded-lg shadow-md p-8"> <!-- Profile Picture & Form --> <div class="mb-8 flex flex-col md:flex-row gap-6"> <div class="text-center"> <img src="/placeholder.svg?height=100&width=100" alt="Profile" class="w-24 h-24 rounded-lg border-2 border-gray-300 mb-4"> <p class="text-red-600 text-sm font-semibold mb-2">Please upload your format photo to make your profile 100%</p> <input type="file" class="text-sm" accept="image/*"> </div> <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6"> <div> <label class="block text-gray-700 font-semibold mb-2">Name *</label> <input type="text" value="Nahian Lab" class="w-full px-4 py-2 border-2 border-green-400 rounded-lg focus:outline-none focus:border-green-500"> </div> <div> <label class="block text-gray-700 font-semibold mb-2">Phone Number *</label> <input type="tel" value="+8801682558605" class="w-full px-4 py-2 border-2 border-green-400 rounded-lg focus:outline-none focus:border-green-500"> </div> <div class="col-span-2"> <label class="block text-gray-700 font-semibold mb-2">Email *</label> <input type="email" placeholder="Enter Email" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> </div> </div> </div> <!-- Present Address & Emergency Contact etc --> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div> <h3 class="text-lg font-bold text-gray-800 mb-4">Present Address</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <input type="text" placeholder="Division *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> <input type="text" placeholder="District *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> <input type="text" placeholder="Area *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> <input type="text" placeholder="Exact Address *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> </div> </div> <div> <h3 class="text-lg font-bold text-gray-800 mb-4">Emergency Contact</h3> <div class="grid grid-cols-1 md:grid-cols-2 gap-4"> <input type="text" placeholder="Emergency Person Name *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> <input type="text" placeholder="Relation With Person *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> <input type="tel" placeholder="Emergency Number (+88) *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> <input type="text" placeholder="Present Address *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500"> </div> </div> </div> <!-- Social Media & About --> <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"> <div> <h3 class="text-lg font-bold text-gray-800 mb-4">Social Media Links</h3> <input type="text" placeholder="Facebook ID Link *" class="w-full px-4 py-2 border-2 border-red-400 rounded-lg focus:outline-none focus:border-red-500 mb-3"> <input type="text" placeholder="Instagram ID Link" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-400 mb-3"> <input type="text" placeholder="LinkedIn ID Link" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-400 mb-3"> <input type="text" placeholder="Youtube ID Link" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-400"> </div> <div> <label class="block text-gray-700 font-semibold mb-2">About Yourself</label> <textarea placeholder="Write something about yourself" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-gray-400 h-32"></textarea> </div> </div> <!-- Next Button --> <div class="flex justify-end mt-8"> <button class="bg-gradient-to-r from-orange-400 to-orange-500 text-white font-semibold px-8 py-3 rounded-lg hover:shadow-lg transition flex items-center gap-2"> Next <i class="ri-arrow-right-line"></i> </button> </div> </div> </div> <!-- Other Tabs Placeholders --> <div id="educational-tab" class="tab-content hidden"> <div class="bg-white rounded-lg shadow-md p-8 text-center text-gray-600"> <p>Educational Information section coming soon...</p> </div> </div> <div id="tuition-tab" class="tab-content hidden"> <div class="bg-white rounded-lg shadow-md p-8 text-center text-gray-600"> <p>Tuition Information section coming soon...</p> </div> </div> <div id="identification-tab" class="tab-content hidden"> <div class="bg-white rounded-lg shadow-md p-8 text-center text-gray-600"> <p>Identification Information section coming soon...</p> </div> </div> </div> </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-blue-600', 'border-b-2', 'border-blue-600');
+                btn.classList.add('text-gray-600');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+
+            // Add active class to clicked button
+            event.target.closest('.tab-btn').classList.add('active', 'text-blue-600', 'border-b-2', 'border-blue-600');
+            event.target.closest('.tab-btn').classList.remove('text-gray-600');
+        }
+    </script>
+</body>
+</html>

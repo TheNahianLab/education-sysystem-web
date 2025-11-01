@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Tutor Request - Tutor Provide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-blue-50 to-purple-50 min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-gradient-to-b from-blue-600 via-blue-700 to-indigo-800 text-white transform transition-transform duration-300 ease-in-out z-50 lg:translate-x-0">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-6">
+                <img src="/placeholder.svg?height=50&width=50" alt="Logo" class="w-12 h-12 rounded-full">
+                <div>
+                    <h1 class="font-bold text-lg">Tutor Bangladesh</h1>
+                </div>
+            </div>
+            <div class="bg-blue-500/30 rounded-lg p-3 mb-6">
+                <p class="text-sm text-blue-100">Guardian ID : <span class="text-orange-300 font-semibold">G-15100</span></p>
+            </div>
+        </div>
+
+        <nav class="px-3">
+            <a href="guardian-dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-dashboard-line text-xl"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="guardian-tutor-request.html" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 text-white mb-2">
+                <i class="ri-file-list-3-line text-xl"></i>
+                <span class="font-medium">Tutor Request</span>
+            </a>
+            <a href="guardian-profile.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-user-settings-line text-xl"></i>
+                <span class="font-medium">Profile Setting</span>
+            </a>
+            <a href="guardian-feedback.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-feedback-line text-xl"></i>
+                <span class="font-medium">Feedback</span>
+            </a>
+            <a href="guardian-notifications.html" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-notification-3-line text-xl"></i>
+                <span class="font-medium">Notifications</span>
+                <span class="ml-auto bg-orange-500 text-white text-xs px-2 py-1 rounded-full">0</span>
+            </a>
+            <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-500/30 transition-colors mb-2">
+                <i class="ri-chat-3-line text-xl"></i>
+                <span class="font-medium">Live Chat</span>
+            </a>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 right-0 p-4">
+            <div class="bg-blue-500/20 rounded-lg p-4 flex items-center gap-3">
+                <img src="/placeholder.svg?height=50&width=50" alt="Profile" class="w-12 h-12 rounded-full border-2 border-blue-300">
+                <div class="flex-1">
+                    <p class="font-semibold">Nahian</p>
+                    <p class="text-xs text-blue-200">ID: G-15100</p>
+                    <a href="guardian-profile.html" class="text-xs text-blue-300 hover:text-white">Profile</a>
+                </div>
+                <button class="text-red-300 hover:text-red-400">
+                    <i class="ri-logout-box-line text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-30">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center gap-4">
+                    <button id="menuToggle" class="lg:hidden text-gray-600 hover:text-blue-600">
+                        <i class="ri-menu-line text-2xl"></i>
+                    </button>
+                    <button onclick="history.back()" class="text-orange-500 hover:text-orange-600">
+                        <i class="ri-arrow-left-line text-2xl"></i>
+                    </button>
+                    <div>
+                        <a href="guardian-dashboard.html" class="text-blue-600 hover:underline text-sm">Dashboard</a>
+                        <span class="text-gray-400 mx-2">•</span>
+                        <span class="text-gray-600 text-sm">Add new Guardian post</span>
+                    </div>
+                </div>
+                <button class="relative text-gray-600 hover:text-blue-600">
+                    <i class="ri-notification-3-line text-2xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Form Content -->
+        <div class="p-6">
+            <form class="space-y-6">
+                <!-- Tuition Location & Student Information -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Tuition Location -->
+                    <div class="bg-gradient-to-br from-green-50 to-blue-50 rounded-xl p-6 border-2 border-green-200">
+                        <h2 class="text-xl font-bold text-orange-600 mb-6 text-center">Tuition Location</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Division<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select Division</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Districts<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select class</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Areas<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select class</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Living Location<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select Location</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Address details<span class="text-red-500">*</span></label>
+                                <textarea rows="3" class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="#block , #road no., #house no."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Information -->
+                    <div class="bg-gradient-to-br from-orange-50 to-pink-50 rounded-xl p-6 border-2 border-orange-200">
+                        <h2 class="text-xl font-bold text-orange-600 mb-6 text-center">Student Information</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Student's Institute Name<span class="text-red-500">*</span></label>
+                                    <input type="text" class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="E.g: Model School">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Tuition Type<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select Tuition Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferable Category<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select category</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferable Class<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select class</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Subject<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select subject</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Guardian Contact Number<span class="text-red-500">*</span></label>
+                                    <input type="tel" class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="01*********">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Student Gender<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Select Gender</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Number of Students<span class="text-red-500">*</span></label>
+                                    <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Number of Student</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Salary<span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Salary">
+                                <div class="flex items-center gap-2 mt-2">
+                                    <input type="radio" id="negotiable" name="salary" class="text-blue-600">
+                                    <label for="negotiable" class="text-sm text-gray-700">Negotiable</label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">How Did You Here About us</label>
+                                <select class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option>How Did You Here About us</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutor Requirement -->
+                <div class="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-xl p-6 border-2 border-orange-200">
+                    <h2 class="text-xl font-bold text-orange-600 mb-6 text-center">Tutor Requirement</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tutor Gender Preference<span class="text-red-500">*</span></label>
+                            <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>Tutor Gender Preference</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Start Tutoring time<span class="text-red-500">*</span></label>
+                            <input type="time" class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">End Tutoring time<span class="text-red-500">*</span></label>
+                            <input type="time" class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hire date<span class="text-red-500">*</span></label>
+                            <input type="date" class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Day Per Week<span class="text-red-500">*</span></label>
+                            <select class="w-full px-4 py-2 border-2 border-red-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option>Day Per Week</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2 lg:col-span-3">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Special Requirement</label>
+                            <textarea rows="3" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Extra Requirement (If Any ?)"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex justify-end">
+                    <button type="submit" class="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-shadow">
+                        Add Tuition
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const menuToggle = document.getElementById('menuToggle');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.add('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        if (window.innerWidth < 1024) {
+            sidebar.classList.add('-translate-x-full');
+        }
+    </script>
+</body>
+</html>

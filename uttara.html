@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor  - BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.min.css">
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+     <header class="bg-gradient-to-r from-blue-50 to-blue-100 shadow-md border-b border-blue-200 fixed top-0 left-0 w-full z-50">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+
+      <!-- Logo -->
+    <div class="flex items-center flex-shrink-0">
+  <img 
+    src="logo-removebg-preview.png" 
+    alt="Tutor BD Logo"
+    class="h-[12rem] md:h-[14rem]"
+  >
+</div>
+
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Home</a>
+        <a href="tution.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Tution Boards</a>
+        <a href="about.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">About</a>
+        <a href="tutor.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Our Tutors</a>
+        <a href="gallery.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Galleries</a>
+      </nav>
+
+      <!-- Right Section -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Log In -->
+        <a href="login.html" class="px-1.5 sm:px-2 py-2 text-blue-600 font-semibold text-xs sm:text-sm border-2 border-blue-600 rounded-lg hover:bg-blue-50 hover:border-blue-700 transition duration-200 shadow-sm whitespace-nowrap">
+          Log In
+        </a>
+
+
+        <a href="signup.html" class="px-2 sm:px-1 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold text-xs sm:text-sm rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-blue-700 transition duration-200 whitespace-nowrap">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- Hamburger Button (Placed completely outside, right edge) -->
+      <div class="ml-3 lg:hidden flex-shrink-0">
+        <button id="hamburger" class="flex flex-col gap-1.5 cursor-pointer p-2 border border-gray-300 rounded-md hover:bg-blue-100 transition">
+          <span class="line1 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+          <span class="line2 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+          <span class="line3 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobileMenu" class="hidden lg:hidden absolute left-0 top-full w-full bg-white shadow-lg border-t border-blue-200 z-40">
+    <div class="px-4 py-4 space-y-2">
+      <a href="index.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Home</a>
+      <a href="tution.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Tuition Boards</a>
+      <a href="about.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">About</a>
+      <a href="tutor.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Our Tutors</a>
+      <a href="gallery.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Galleries</a>
+
+      <div class="pt-3 border-t border-blue-200">
+        <a href="login.html" class="block text-blue-600 font-semibold border border-blue-600 rounded-lg py-2.5 px-3 mb-2 text-center hover:bg-blue-50 transition">Log In</a>
+        <a href="signup.html" class="block bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-lg py-2.5 px-3 text-center hover:from-blue-600 hover:to-blue-700 transition">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Page padding so content isn’t hidden -->
+<style>
+  body {
+    padding-top: 80px;
+  }
+
+  /* Hamburger animation */
+  #hamburger.active .line1 {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  #hamburger.active .line2 {
+    opacity: 0;
+  }
+  #hamburger.active .line3 {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Smooth dropdown */
+  #mobileMenu {
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+  #mobileMenu.show {
+    transform: scaleY(1);
+  }
+</style>
+
+
+
+
+  <!-- Header with Filter Button -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center gap-2">
+                <i class="ri-search-2-line text-orange-500 text-2xl"></i>
+                <span class="text-gray-600 text-lg">10 jobs is in Uttara</span>
+            </div>
+            <button onclick="openFilterModal()" class="flex items-center gap-2 px-6 py-2 bg-white border-2 border-orange-500 text-orange-500 rounded-lg hover:bg-orange-50 transition-all duration-300 font-semibold">
+                <i class="ri-filter-3-line"></i>
+                Filter
+            </button>
+        </div>
+
+        <!-- Featured Banner -->
+        <div class="bg-red-600 text-white px-6 py-3 rounded-lg mb-8 inline-block font-bold">
+            <i class="ri-star-fill mr-2"></i>JOBS
+        </div>
+
+        <!-- Job Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+            <!-- Job Card 1 -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-50 to-green-50 p-4 border-b border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">HOME TUITION</span>
+                        <span class="text-gray-500 text-sm">4 hours ago</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">ID: 35196</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Need a <span class="text-pink-500">Female</span> Tutor for Bangla Version, বসুন্ধরা, Bogura</h3>
+                    
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-layout-grid-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Category</p>
+                                <p class="font-semibold text-gray-800">Bangla Version</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-book-2-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Class</p>
+                                <p class="font-semibold text-gray-800">Class-8</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-file-text-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Subject</p>
+                                <p class="font-semibold text-gray-800">General Maths</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-calendar-check-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Day</p>
+                                <p class="font-semibold text-gray-800">4 Days/Week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-map-pin-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Location</p>
+                                <p class="font-semibold text-gray-800">বসুন্ধরা</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-money-dollar-circle-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Tuition fees</p>
+                                <p class="font-semibold text-gray-800">5000 ৳</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition-colors">
+                            <i class="ri-share-forward-line"></i>
+                            Share
+                        </button>
+                        <button onclick="goToDetail(35196)" class="ml-auto bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors font-semibold">
+                            More Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Card 2 -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-50 to-green-50 p-4 border-b border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">HOME TUITION</span>
+                        <span class="text-gray-500 text-sm">4 hours ago</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">ID: 35134</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Need a <span class="text-pink-500">Female</span> Tutor for Bangla Version, Kazipara, Dhaka</h3>
+                    
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-layout-grid-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Category</p>
+                                <p class="font-semibold text-gray-800">Bangla Version</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-book-2-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Class</p>
+                                <p class="font-semibold text-gray-800">Class-6</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-file-text-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Subject</p>
+                                <p class="font-semibold text-gray-800">English, Math</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-calendar-check-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Day</p>
+                                <p class="font-semibold text-gray-800">4 Days/Week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-map-pin-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Location</p>
+                                <p class="font-semibold text-gray-800">Kazipara</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-money-dollar-circle-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Tuition fees</p>
+                                <p class="font-semibold text-gray-800">3500 ৳</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition-colors">
+                            <i class="ri-share-forward-line"></i>
+                            Share
+                        </button>
+                        <button onclick="goToDetail(35134)" class="ml-auto bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors font-semibold">
+                            More Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Card 3 -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-50 to-green-50 p-4 border-b border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">HOME TUITION</span>
+                        <span class="text-gray-500 text-sm">2 hours ago</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">ID: 35120</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Need a <span class="text-pink-500">Male</span> Tutor for English Medium, Mirpur, Dhaka</h3>
+                    
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-layout-grid-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Category</p>
+                                <p class="font-semibold text-gray-800">Bangla Medium</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-book-2-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Class</p>
+                                <p class="font-semibold text-gray-800">Class-9</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-file-text-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Subject</p>
+                                <p class="font-semibold text-gray-800">Physics</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-calendar-check-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Day</p>
+                                <p class="font-semibold text-gray-800">3 Days/Week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-map-pin-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Location</p>
+                                <p class="font-semibold text-gray-800">Mirpur</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-money-dollar-circle-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Tuition fees</p>
+                                <p class="font-semibold text-gray-800">6000 ৳</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition-colors">
+                            <i class="ri-share-forward-line"></i>
+                            Share
+                        </button>
+                        <button onclick="goToDetail(35120)" class="ml-auto bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors font-semibold">
+                            More Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Card 4 -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-50 to-green-50 p-4 border-b border-gray-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">HOME TUITION</span>
+                        <span class="text-gray-500 text-sm">1 hour ago</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">ID: 35105</p>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Need a <span class="text-pink-500">Female</span> Tutor for Pre School, Gulshan, Dhaka</h3>
+                    
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-layout-grid-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Category</p>
+                                <p class="font-semibold text-gray-800">Pre School</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-book-2-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Class</p>
+                                <p class="font-semibold text-gray-800">KG-2</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-file-text-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Subject</p>
+                                <p class="font-semibold text-gray-800">All</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="flex items-start gap-3">
+                            <i class="ri-calendar-check-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Day</p>
+                                <p class="font-semibold text-gray-800">5 Days/Week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-map-pin-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Location</p>
+                                <p class="font-semibold text-gray-800">Gulshan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="ri-money-dollar-circle-fill text-orange-500 text-xl mt-1"></i>
+                            <div>
+                                <p class="text-gray-500 text-xs">Tuition fees</p>
+                                <p class="font-semibold text-gray-800">4500 ৳</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition-colors">
+                            <i class="ri-share-forward-line"></i>
+                            Share
+                        </button>
+                        <button onclick="goToDetail(35105)" class="ml-auto bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors font-semibold">
+                            More Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div id="filterModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 animate-fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Job filters</h2>
+                <button onclick="closeFilterModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+
+            <!-- Date Range -->
+            <div class="mb-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">From :</label>
+                        <input type="date" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">To :</label>
+                        <input type="date" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dropdowns -->
+            <div class="mb-6 space-y-4">
+                <div>
+                    <select class="w-full px-4 py-3 border-2 border-orange-500 rounded-lg focus:outline-none focus:border-orange-600 text-gray-600 font-semibold">
+                        <option>Select Area</option>
+                        <option>Dhaka</option>
+                        <option>Chattogram</option>
+                        <option>Khulna</option>
+                        <option>Rajshahi</option>
+                        <option>Sylhet</option>
+                    </select>
+                </div>
+                <div>
+                    <select class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 text-gray-600 font-semibold">
+                        <option>Select Categories</option>
+                        <option>Bangla Version</option>
+                        <option>English Medium</option>
+                        <option>English Version</option>
+                        <option>Pre School</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-3">
+                <button onclick="applyFilter()" class="flex-1 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors font-bold">
+                    OK
+                </button>
+                <button onclick="clearFilter()" class="flex-1 bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition-colors font-bold">
+                    Clear
+                </button>
+            </div>
+        </div>
+    </div>
+
+<!-- Footer Section -->
+<footer class="bg-[#1b0f08] text-gray-300 py-12 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+    
+    <!-- Left: About -->
+    <div>
+      <div class="flex items-center mb-4">
+        <img src="logo.png" alt="Tutor Provide Logo" class="w-45 h-12 mr-2">
+        <div>
+          <h2 class="text-xl font-bold text-white">TutorBangladesh</h2>
+          <p class="text-sm text-gray-400">Find, Learn & Grow</p>
+        </div>
+      </div>
+      <p class="text-sm leading-relaxed">
+  Tutor Bangladesh – Fast, Reliable, and Personalized Tutor Matching Platform.
+        We connect students with qualified & verified tutors within 24 hours, ensuring a seamless learning experience.
+        With a network of 200,000+ tutors and 80,000+ guardians, we provide a safe and trusted way to find the perfect mentor for success.
+      </p>
+    </div>
+
+    <!-- Middle: Address -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">ADDRESS</h3>
+      <p class="mb-2">Mirpur, Dhaka</p>
+      <p class="mb-2"><i class="ri-phone-line text-orange-400"></i> +8801738088205</p>
+      <p class="mb-2"><i class="ri-mail-line text-orange-400"></i> tutorbangladesh6@gmail.com</p>
+      <p class="mb-2">Trade licence No: <span class="text-gray-400">TRAD/DNCC/004085/2024</span></p>
+      <p class="mb-6">TIN: <span class="text-gray-400">126500475731</span></p>
+
+      <!-- Social Icons -->
+      <div class="flex gap-4">
+        <a href="#" class="text-blue-400 hover:text-blue-500 text-xl"><i class="ri-facebook-fill"></i></a>
+        <a href="#" class="text-sky-400 hover:text-sky-500 text-xl"><i class="ri-twitter-fill"></i></a>
+        <a href="#" class="text-blue-600 hover:text-blue-700 text-xl"><i class="ri-linkedin-fill"></i></a>
+        <a href="#" class="text-red-500 hover:text-red-600 text-xl"><i class="ri-youtube-fill"></i></a>
+        <a href="#" class="text-pink-500 hover:text-pink-600 text-xl"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+
+    <!-- Right: Quick Links -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white transition">Our Tutors</a></li>
+        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Team</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Mission Vision</a></li>
+        <li><a href="#" class="hover:text-white transition">Login</a></li>
+        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-white transition">Privacy & Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Line -->
+  <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400">
+    Copyright © 2025 
+    <span class="text-white font-medium">TutorBangladesh.com</span> All Rights Reserved
+  </div>
+</footer>
+
+<!-- Remix Icon CDN -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<script>
+const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let isOpen = false;
+
+        hamburger.addEventListener('click', () => {
+            isOpen = !isOpen;
+            hamburger.classList.toggle('active');
+            
+            if (isOpen) {
+                mobileMenu.classList.remove('hidden', 'menu-exit');
+                mobileMenu.classList.add('menu-enter');
+            } else {
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Close menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isOpen = false;
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            });
+        });
+
+</script>
+
+ <script>
+        function openFilterModal() {
+            document.getElementById('filterModal').classList.remove('hidden');
+        }
+
+        function closeFilterModal() {
+            document.getElementById('filterModal').classList.add('hidden');
+        }
+
+        function applyFilter() {
+            console.log('[v0] Filter applied');
+            closeFilterModal();
+        }
+
+        function clearFilter() {
+            console.log('[v0] Filter cleared');
+            document.querySelectorAll('input, select').forEach(el => {
+                if (el.type === 'date') el.value = '';
+                else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+            });
+        }
+
+        function goToDetail(jobId) {
+            window.location.href = `job-detail.html?id=${jobId}`;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('filterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFilterModal();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

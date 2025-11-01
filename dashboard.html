@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.0.0/remixicon.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+    <div class="flex h-screen">
+         <!-- Mobile Navbar -->
+  <div class="md:hidden flex items-center justify-between p-2 bg-white shadow">
+
+    <button id="menu-btn" class="text-2xl text-gray-600 focus:outline-none absolute top-5 z-40">
+      <i class="ri-menu-line"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="fixed md:static top-0 left-0 w-64 bg-white shadow-lg h-full overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+    <div class="p-6">
+      <!-- Logo + Info -->
+      <div class="flex items-center gap-2 mb-8">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+          <i class="ri-book-open-line text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-gray-800">Tutor</h1>
+          <p class="text-xs text-gray-500">Bangladesh</p>
+        </div>
+      </div>
+
+      <!-- Tutor ID -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4 mb-6">
+        <p class="text-sm text-gray-600 mb-2">Tutor ID</p>
+        <p class="font-bold text-blue-600 mb-3">T-15184</p>
+        <span class="inline-block bg-gray-800 text-white text-xs px-3 py-1 rounded-full">Inactive</span>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+          <i class="ri-dashboard-line text-lg"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="tutor-posts.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-file-list-line text-lg"></i>
+          <span>Posted Tuition</span>
+        </a>
+        <a href="Payments.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-wallet-line text-lg"></i>
+          <span>Payments</span>
+        </a>
+        <a href="profile-tutor.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-user-settings-line text-lg"></i>
+          <span>Profile Setting</span>
+        </a>
+        <a href="feedback.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-feedback-line text-lg"></i>
+          <span>Feedback</span>
+        </a>
+        <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-chat-3-line text-lg"></i>
+          <span>Live Chat</span>
+        </a>
+      </nav>
+
+      <!-- Footer Profile -->
+      <div class="mt-8 pt-6 border-t">
+        <div class="bg-blue-50 rounded-lg p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">N</div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Nahian Lab</p>
+              <p class="text-xs text-gray-500">ID: T-15184</p>
+            </div>
+          </div>
+          <a href="#" class="text-blue-600 text-sm font-medium hover:text-blue-700">View Profile →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay (for mobile) -->
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 hidden z-40"></div>
+
+
+    <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+  </script>
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <div class="bg-white shadow-sm sticky top-0 z-10">
+                <div class="flex items-center justify-between px-8 py-4">
+                    <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+                    <button class="relative p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition">
+                        <i class="ri-notification-3-line text-xl"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-8">
+                <!-- Profile Completion Banner -->
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-6 mb-8 text-white shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                <i class="ri-user-line text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm opacity-90">Profile Completion</p>
+                                <h2 class="text-2xl font-bold">100%</h2>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm opacity-90">Please complete your profile 100% to apply any tuition.</p>
+                            <button class="mt-2 bg-white text-blue-600 px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition">
+                                Complete Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 mb-8">
+                    <div class="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <p class="text-gray-600 text-sm font-medium">Applied</p>
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-file-text-line text-blue-600"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-800">0</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <p class="text-gray-600 text-sm font-medium">Shortlisted</p>
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-bookmark-line text-purple-600"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-800">0</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <p class="text-gray-600 text-sm font-medium">Appointed</p>
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-calendar-check-line text-orange-600"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-800">0</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <p class="text-gray-600 text-sm font-medium">Confirmed</p>
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-check-double-line text-green-600"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-800">0</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <p class="text-gray-600 text-sm font-medium">Demo Class</p>
+                            <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-video-line text-indigo-600"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-800">0</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-3">
+                            <p class="text-gray-600 text-sm font-medium">Cancelled</p>
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-close-circle-line text-red-600"></i>
+                            </div>
+                        </div>
+                        <p class="text-3xl font-bold text-gray-800">0</p>
+                    </div>
+                </div>
+
+                <!-- Your Activity -->
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Your Activity</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-shield-check-line text-blue-600 text-lg"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Verify</h3>
+                        </div>
+                        <p class="text-sm text-orange-600 font-medium">Profile not verified yet</p>
+                        <button class="mt-4 w-full bg-blue-50 text-blue-600 py-2 rounded-lg font-medium hover:bg-blue-100 transition">
+                            Verify Now
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-star-line text-yellow-600 text-lg"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Premium</h3>
+                        </div>
+                        <p class="text-sm text-orange-600 font-medium">Profile is not premium yet</p>
+                        <button class="mt-4 w-full bg-yellow-50 text-yellow-600 py-2 rounded-lg font-medium hover:bg-yellow-100 transition">
+                            Upgrade Now
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-user-add-line text-green-600 text-lg"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Member Since</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium">October 27, 2025</p>
+                        <p class="text-xs text-gray-500 mt-2">Active member for 0 days</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-receipt-line text-indigo-600 text-lg"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Invoice</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 font-medium">0 ৳</p>
+                        <p class="text-xs text-gray-500 mt-2">You have no invoice</p>
+                    </div>
+                </div>
+
+                <!-- Nearby Jobs -->
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-gray-800">Nearby Jobs</h2>
+                        <a href="#" class="text-blue-600 font-medium hover:text-blue-700">View All →</a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+                            <p class="text-sm text-gray-600 mb-2">1884 jobs</p>
+                            <p class="font-semibold text-gray-800">in your nearest area</p>
+                            <button class="mt-3 text-blue-600 font-medium hover:text-blue-700">Explore Jobs →</button>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4">
+                            <div class="flex items-center justify-center h-full">
+                                <div class="text-center">
+                                    <i class="ri-map-pin-line text-3xl text-blue-600 mb-2"></i>
+                                    <p class="text-sm text-gray-600">Enable location to see nearby jobs</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

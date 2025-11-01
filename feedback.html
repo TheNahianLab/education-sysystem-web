@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Tutor Provide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.0.0/remixicon.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-green-50 min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-gradient-to-b from-blue-900 via-indigo-900 to-blue-800 text-white transform transition-transform duration-300 ease-in-out md:relative md:translate-x-0 -translate-x-full">
+            <!-- Logo -->
+            <div class="p-6 border-b border-blue-700">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center font-bold text-white">TP</div>
+                    <div>
+                        <h1 class="font-bold text-sm">Tutor Bangladesh</h1>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tutor Info -->
+            <div class="p-4 border-b border-blue-700">
+                <p class="text-xs text-blue-200">Tutor ID : T-15184</p>
+                <div class="mt-2 inline-block bg-gray-800 text-white px-2 py-1 rounded text-xs font-semibold">Inactive</div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="p-4 space-y-2">
+               <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 bg-white text-gray-800 rounded-lg font-medium shadow-sm hover:bg-gray-100 transition">
+    <i class="ri-dashboard-line text-lg"></i>
+    <span>Dashboard</span>
+</a>
+
+<a href="tutor-posts.html" class="flex items-center gap-3 px-4 py-3 bg-white text-gray-800 rounded-lg font-medium shadow-sm hover:bg-gray-100 transition">
+    <i class="ri-file-list-line text-lg"></i>
+    <span>Posted Tuition</span>
+</a>
+
+<a href="Payments.html" class="flex items-center gap-3 px-4 py-3 bg-white text-gray-800 rounded-lg font-medium shadow-sm hover:bg-gray-100 transition">
+    <i class="ri-wallet-line text-lg"></i>
+    <span>Payments</span>
+</a>
+
+<a href="profile-tutor.html" class="flex items-center gap-3 px-4 py-3 bg-white text-gray-800 rounded-lg font-medium shadow-sm hover:bg-gray-100 transition">
+    <i class="ri-user-settings-line text-lg"></i>
+    <span>Profile Setting</span>
+</a>
+
+<a href="feedback.html" class="flex items-center gap-3 px-4 py-3 bg-white text-gray-800 rounded-lg font-medium shadow-sm hover:bg-gray-100 transition">
+    <i class="ri-feedback-line text-lg"></i>
+    <span>Feedback</span>
+</a>
+
+<a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 bg-white text-gray-800 rounded-lg font-medium shadow-sm hover:bg-gray-100 transition">
+    <i class="ri-chat-3-line text-lg"></i>
+    <span>Live Chat</span>
+</a>
+
+
+            </nav>
+
+            <!-- User Profile Card -->
+            <div class="absolute bottom-4 left-4 right-4 bg-blue-800 rounded-lg p-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-full flex items-center justify-center">
+                        <i class="ri-user-line text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-sm">Nahian Lab</p>
+                        <p class="text-xs text-blue-200">ID: T-15184</p>
+                    </div>
+                </div>
+                <a href="#" class="text-xs text-blue-300 hover:text-blue-100 mt-2 inline-block">Profile</a>
+            </div>
+        </div>
+
+        <!-- Overlay for mobile -->
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden hidden"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button id="sidebarToggle" class="md:hidden p-2 hover:bg-gray-100 rounded-lg">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                    <div>
+                        <a href="#" class="text-blue-600 hover:text-blue-700 text-sm">Dashboard</a>
+                    </div>
+                </div>
+                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                    <i class="ri-notification-line text-xl text-gray-600"></i>
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="flex-1 overflow-auto p-6">
+                <div class="max-w-6xl mx-auto">
+                    <!-- Title and Add Button -->
+                    <div class="flex items-center justify-between mb-6">
+                        <h1 class="text-3xl font-bold text-gray-800">Feed back</h1>
+                        <button onclick="openAddReviewModal()" class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white rounded-full shadow-lg transition transform hover:scale-105">
+                            <i class="ri-add-line text-2xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Filter Section -->
+                    <div class="mb-6">
+                        <div class="relative inline-block w-full md:w-48">
+                            <select class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg appearance-none bg-white cursor-pointer focus:outline-none focus:border-blue-500">
+                                <option>LIVE</option>
+                                <option>PENDING</option>
+                                <option>RESOLVED</option>
+                            </select>
+                            <i class="ri-arrow-down-s-line absolute right-3 top-3 text-gray-600 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Table -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gradient-to-r from-blue-50 to-indigo-50 border-b-2 border-blue-200">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Rating</th>
+                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">FeedBack Details</th>
+                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Status</th>
+                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700">Created At</th>
+                                        <th class="px-6 py-4 text-center text-sm font-semibold text-gray-700">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <!-- Feedback Row 1 -->
+                                    <tr class="hover:bg-blue-50 transition">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-1">
+                                                <span class="text-lg font-bold text-gray-800">5</span>
+                                                <i class="ri-star-fill text-yellow-400"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-700">good</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-block bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Pending</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-700">October 28, 2025</td>
+                                        <td class="px-6 py-4 text-center">
+                                            <button onclick="openModal()" class="inline-flex items-center justify-center w-10 h-10 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <!-- Feedback Row 2 -->
+                                    <tr class="hover:bg-blue-50 transition">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-1">
+                                                <span class="text-lg font-bold text-gray-800">4</span>
+                                                <i class="ri-star-fill text-yellow-400"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-700">Excellent tutor</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-block bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Resolved</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-700">October 27, 2025</td>
+                                        <td class="px-6 py-4 text-center">
+                                            <button onclick="openModal()" class="inline-flex items-center justify-center w-10 h-10 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <!-- Feedback Row 3 -->
+                                    <tr class="hover:bg-blue-50 transition">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center gap-1">
+                                                <span class="text-lg font-bold text-gray-800">3</span>
+                                                <i class="ri-star-fill text-yellow-400"></i>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-700">Average performance</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-block bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold">In Progress</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-gray-700">October 26, 2025</td>
+                                        <td class="px-6 py-4 text-center">
+                                            <button onclick="openModal()" class="inline-flex items-center justify-center w-10 h-10 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                <h2 class="text-xl font-bold text-gray-800">Edit Division</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="ri-close-line text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 space-y-6">
+                <!-- Rating Section -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">Rating:</label>
+                    <div class="flex gap-2 justify-center">
+                        <button onclick="setRating(1)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setRating(2)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setRating(3)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setRating(4)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setRating(5)" class="text-3xl text-yellow-400 hover:text-yellow-500 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback Details -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Feedback Details</label>
+                    <textarea class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none" rows="3" placeholder="Enter feedback details">good</textarea>
+                </div>
+
+                <!-- Update Button -->
+                <button class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-3 rounded-lg transition">
+                    Update
+                </button>
+
+                <!-- Navigation -->
+                <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                    <button class="p-2 hover:bg-gray-100 rounded-lg transition">
+                        <i class="ri-arrow-left-s-line text-xl text-gray-600"></i>
+                    </button>
+                    <div class="flex-1 mx-4 h-1 bg-gray-300 rounded-full">
+                        <div class="h-full w-1/3 bg-gray-600 rounded-full"></div>
+                    </div>
+                    <button class="p-2 hover:bg-gray-100 rounded-lg transition">
+                        <i class="ri-arrow-right-s-line text-xl text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Review Modal -->
+    <div id="addReviewModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                <h2 class="text-xl font-bold text-gray-800">Add Review</h2>
+                <button onclick="closeAddReviewModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="ri-close-line text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 space-y-6">
+                <!-- Rating Section -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">Rating:</label>
+                    <div class="flex gap-2 justify-center" id="addReviewRating">
+                        <button onclick="setAddReviewRating(1)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setAddReviewRating(2)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setAddReviewRating(3)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setAddReviewRating(4)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                        <button onclick="setAddReviewRating(5)" class="text-3xl text-gray-300 hover:text-yellow-400 transition">
+                            <i class="ri-star-fill"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback Details -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Feedback Details</label>
+                    <textarea class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none" rows="3" placeholder="Enter your feedback details" id="addReviewText"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button onclick="submitReview()" class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3 rounded-lg transition">
+                    Submit Review
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Modal Functions
+        function openModal() {
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').classList.add('hidden');
+        }
+
+        function setRating(rating) {
+            const stars = document.querySelectorAll('#editModal .ri-star-fill');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.parentElement.classList.add('text-yellow-400');
+                    star.parentElement.classList.remove('text-gray-300');
+                } else {
+                    star.parentElement.classList.remove('text-yellow-400');
+                    star.parentElement.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        function openAddReviewModal() {
+            document.getElementById('addReviewModal').classList.remove('hidden');
+            // Reset form
+            document.getElementById('addReviewText').value = '';
+            const stars = document.querySelectorAll('#addReviewRating .ri-star-fill');
+            stars.forEach(star => {
+                star.parentElement.classList.remove('text-yellow-400');
+                star.parentElement.classList.add('text-gray-300');
+            });
+        }
+
+        function closeAddReviewModal() {
+            document.getElementById('addReviewModal').classList.add('hidden');
+        }
+
+        function setAddReviewRating(rating) {
+            const stars = document.querySelectorAll('#addReviewRating .ri-star-fill');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.parentElement.classList.add('text-yellow-400');
+                    star.parentElement.classList.remove('text-gray-300');
+                } else {
+                    star.parentElement.classList.remove('text-yellow-400');
+                    star.parentElement.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        function submitReview() {
+            const feedback = document.getElementById('addReviewText').value;
+            const stars = document.querySelectorAll('#addReviewRating .ri-star-fill');
+            let rating = 0;
+            stars.forEach((star, index) => {
+                if (star.parentElement.classList.contains('text-yellow-400')) {
+                    rating = index + 1;
+                }
+            });
+
+            if (feedback.trim() === '' || rating === 0) {
+                alert('Please provide both rating and feedback');
+                return;
+            }
+
+            alert(`Review submitted! Rating: ${rating} stars, Feedback: ${feedback}`);
+            closeAddReviewModal();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('editModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('editModal')) {
+                closeModal();
+            }
+        });
+
+        document.getElementById('addReviewModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('addReviewModal')) {
+                closeAddReviewModal();
+            }
+        });
+    </script>
+</body>
+</html>

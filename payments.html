@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - Tutor Provide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.0.0/remixicon.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-blue-100">
+    <div class="flex h-screen">
+       <div class="flex h-screen">
+         <!-- Mobile Navbar -->
+  <div class="md:hidden flex items-center justify-between p-2 bg-white shadow">
+
+    <button id="menu-btn" class="text-2xl text-gray-600 focus:outline-none absolute top-5 z-40">
+      <i class="ri-menu-line"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="fixed md:static top-0 left-0 w-64 bg-white shadow-lg h-full overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+    <div class="p-6">
+      <!-- Logo + Info -->
+      <div class="flex items-center gap-2 mb-8">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+          <i class="ri-book-open-line text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-gray-800">Tutor</h1>
+          <p class="text-xs text-gray-500">Bangladesh</p>
+        </div>
+      </div>
+
+      <!-- Tutor ID -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4 mb-6">
+        <p class="text-sm text-gray-600 mb-2">Tutor ID</p>
+        <p class="font-bold text-blue-600 mb-3">T-15184</p>
+        <span class="inline-block bg-gray-800 text-white text-xs px-3 py-1 rounded-full">Inactive</span>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+          <i class="ri-dashboard-line text-lg"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="tutor-posts.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-file-list-line text-lg"></i>
+          <span>Posted Tuition</span>
+        </a>
+        <a href="Payments.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-wallet-line text-lg"></i>
+          <span>Payments</span>
+        </a>
+        <a href="profile-tutor.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-user-settings-line text-lg"></i>
+          <span>Profile Setting</span>
+        </a>
+        <a href="feedback.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-feedback-line text-lg"></i>
+          <span>Feedback</span>
+        </a>
+        <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-chat-3-line text-lg"></i>
+          <span>Live Chat</span>
+        </a>
+      </nav>
+
+      <!-- Footer Profile -->
+      <div class="mt-8 pt-6 border-t">
+        <div class="bg-blue-50 rounded-lg p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">N</div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Nahian Lab</p>
+              <p class="text-xs text-gray-500">ID: T-15184</p>
+            </div>
+          </div>
+          <a href="#" class="text-blue-600 text-sm font-medium hover:text-blue-700">View Profile →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay (for mobile) -->
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 hidden z-40"></div>
+
+
+    <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+  </script>
+      
+        <!-- Content -->
+        <div class="p-4 md:p-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-8 ml-2">Payment Information</h1>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Service Charge -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-service-line text-blue-600 text-xl"></i>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Service Charge</h2>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed text-sm md:text-base">After finalizing a job to a tutor we ask for (55%-Home Tutoring, 55%-Online Tutoring, 35%-Package Tutoring, 55%-Group Tutoring) advance of his/her first month's payment once for each tuition job.</p>
+                    </div>
+                    <button onclick="openModal('Service Charge')" class="mt-4 self-start bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 md:px-6 py-2 rounded-lg hover:shadow-lg transition flex items-center gap-2 whitespace-nowrap">
+                        <span>Click Here</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+
+                <!-- Verification Charge -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-indigo-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-verified-badge-line text-indigo-600 text-xl"></i>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Verification Charge</h2>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed text-sm md:text-base">You need to pay a one-time BDT 300 verification charge for the profile verification process.</p>
+                    </div>
+                    <button onclick="openModal('Verification Charge')" class="mt-4 self-start bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 md:px-6 py-2 rounded-lg hover:shadow-lg transition flex items-center gap-2 whitespace-nowrap">
+                        <span>Click Here</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+
+                <!-- Premium Tutor Charge -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-cyan-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-star-line text-cyan-600 text-xl"></i>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Premium Tutor Charge</h2>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed text-sm md:text-base">You need to pay a one-time BDT 500 charge to be a premium tutor.</p>
+                    </div>
+                    <button onclick="openModal('Premium Tutor Charge')" class="mt-4 self-start bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 md:px-6 py-2 rounded-lg hover:shadow-lg transition flex items-center gap-2 whitespace-nowrap">
+                        <span>Click Here</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+
+                <!-- Refund -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="ri-refund-2-line text-green-600 text-xl"></i>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-800">Refund</h2>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed text-sm md:text-base">When a tutor pays the platform charge in advance and after that he/she loses the tuition job with a valid reason, then his/her payment will be refunded under our return policy.</p>
+                    </div>
+                    <button onclick="openModal('Refund')" class="mt-4 self-start bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 md:px-6 py-2 rounded-lg hover:shadow-lg transition flex items-center gap-2 whitespace-nowrap">
+                        <span>Click Here</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 animate-in">
+        <div class="flex items-center justify-between mb-6">
+            <h2 id="modalTitle" class="text-2xl font-bold text-gray-800"></h2>
+            <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 transition">
+                <i class="ri-close-line text-2xl"></i>
+            </button>
+        </div>
+        <div class="text-center py-12">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ri-inbox-line text-blue-600 text-3xl"></i>
+            </div>
+            <p class="text-gray-600 text-lg font-medium">No available messages in there</p>
+        </div>
+        <button onclick="closeModal()" class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2 rounded-lg hover:shadow-lg transition mt-6">
+            Close
+        </button>
+    </div>
+</div>
+```
+
+    <script>
+        function openModal(title) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

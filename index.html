@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor  - BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.min.css">
+   <link rel="stylesheet" href="styles.css">
+   <link rel="icon" type="image/png" href="favicon.png" Class="w-[50px]">
+
+</head>
+<body class="bg-white">
+<header class="bg-gradient-to-r from-blue-50 to-blue-100 shadow-md border-b border-blue-200 fixed top-0 left-0 w-full z-50">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+
+      <!-- Logo -->
+    <div class="flex items-center flex-shrink-0">
+  <img 
+    src="logo-removebg-preview.png" 
+    alt="Tutor BD Logo"
+    class="h-[12rem] md:h-[14rem]"
+  >
+</div>
+
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Home</a>
+        <a href="tution.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Tution Boards</a>
+        <a href="about.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">About</a>
+        <a href="tutor.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Our Tutors</a>
+        <a href="gallery.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Galleries</a>
+      </nav>
+
+      <!-- Right Section -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Log In -->
+        <a href="login.html" class="px-1.5 sm:px-2 py-2 text-blue-600 font-semibold text-xs sm:text-sm border-2 border-blue-600 rounded-lg hover:bg-blue-50 hover:border-blue-700 transition duration-200 shadow-sm whitespace-nowrap">
+          Log In
+        </a>
+
+
+        <a href="signup.html" class="px-2 sm:px-1 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold text-xs sm:text-sm rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-blue-700 transition duration-200 whitespace-nowrap">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- Hamburger Button (Placed completely outside, right edge) -->
+      <div class="ml-3 lg:hidden flex-shrink-0">
+        <button id="hamburger" class="flex flex-col gap-1.5 cursor-pointer p-2 border border-gray-300 rounded-md hover:bg-blue-100 transition">
+          <span class="line1 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+          <span class="line2 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+          <span class="line3 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobileMenu" class="hidden lg:hidden absolute left-0 top-full w-full bg-white shadow-lg border-t border-blue-200 z-40">
+    <div class="px-4 py-4 space-y-2">
+      <a href="index.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Home</a>
+      <a href="tution.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Tuition Boards</a>
+      <a href="about.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">About</a>
+      <a href="tutor.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Our Tutors</a>
+      <a href="gallery.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Galleries</a>
+
+      <div class="pt-3 border-t border-blue-200">
+        <a href="login.html" class="block text-blue-600 font-semibold border border-blue-600 rounded-lg py-2.5 px-3 mb-2 text-center hover:bg-blue-50 transition">Log In</a>
+        <a href="signup.html" class="block bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-lg py-2.5 px-3 text-center hover:from-blue-600 hover:to-blue-700 transition">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Page padding so content isn’t hidden -->
+<style>
+  body {
+    padding-top: 80px;
+  }
+
+  /* Hamburger animation */
+  #hamburger.active .line1 {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  #hamburger.active .line2 {
+    opacity: 0;
+  }
+  #hamburger.active .line3 {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Smooth dropdown */
+  #mobileMenu {
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+  #mobileMenu.show {
+    transform: scaleY(1);
+  }
+</style>
+
+
+
+
+
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'hsl(24, 95%, 53%)',
+                        secondary: 'hsl(39, 100%, 50%)',
+                        muted: 'hsl(39, 100%, 97%)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        @media (min-width: 768px) {
+            .slide img {
+                height: 500px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .slide img {
+                height: 600px;
+            }
+        }
+        
+        .dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .dot:hover {
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+        
+        .dot.active {
+            width: 32px;
+            background-color: hsl(24, 95%, 53%);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+<!-- Hero Slider Section -->
+<div class="slider-container relative w-full bg-gradient-to-br from-orange-50 to-white overflow-hidden">
+  <div class="slider-wrapper" id="sliderWrapper">
+     <!-- Slide 1 -->
+  <div class="slide">
+    <div class="relative w-full">
+      <a href="post-tution.html" aria-label="Go to tuition posts - Expert Tutors, Better Results">
+        <img src="big.jpg" alt="Expert Tutors, Better Results" class="w-full object-cover slider-img">
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="relative w-full">
+      <a href="post-tution.html" aria-label="Go to tuition posts - Learn Together, Grow Together">
+        <img src="Portfolio (1).png" alt="Learn Together, Grow Together" class="w-full object-cover slider-img">
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="relative w-full">
+      <a href="post-tution.html" aria-label="Go to tuition posts - Your Success, Our Mission">
+        <img src="Portfolio.png" alt="Your Success, Our Mission" class="w-full object-cover slider-img">
+      </a>
+    </div>
+  </div>
+  </div>
+
+  <!-- Navigation Dots -->
+  <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10" id="dotsContainer">
+    <div class="dot active" data-slide="0"></div>
+    <div class="dot" data-slide="1"></div>
+    <div class="dot" data-slide="2"></div>
+  </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+  .slider-img {
+    height: 225px !important; /* default mobile/tablet height */
+  }
+
+  @media (min-width: 1024px) {
+    .slider-img {
+      height: 600px !important; /* desktop height */
+    }
+  }
+
+  /* Optional: dot style */
+  .dot {
+    width: 10px;
+    height: 10px;
+    background-color: #d1d5db;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .dot.active {
+    background-color: #f97316; /* orange-500 */
+  }
+</style>
+
+
+
+    <script>
+        // Slider functionality
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        const totalSlides = 3;
+        let autoPlayInterval;
+
+        // Function to go to specific slide
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            const offset = -slideIndex * 100;
+            sliderWrapper.style.transform = `translateX(${offset}%)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                if (index === slideIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Function to go to next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            goToSlide(currentSlide);
+        }
+
+        // Function to go to previous slide
+        function previousSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            goToSlide(currentSlide);
+        }
+
+        // Auto play functionality
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, 4000);
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+
+        // Add click events to dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                stopAutoPlay();
+                goToSlide(index);
+                startAutoPlay();
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                stopAutoPlay();
+                previousSlide();
+                startAutoPlay();
+            } else if (e.key === 'ArrowRight') {
+                stopAutoPlay();
+                nextSlide();
+                startAutoPlay();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        sliderWrapper.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        sliderWrapper.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe left
+                stopAutoPlay();
+                nextSlide();
+                startAutoPlay();
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swipe right
+                stopAutoPlay();
+                previousSlide();
+                startAutoPlay();
+            }
+        }
+
+        // Pause autoplay on hover
+        sliderWrapper.addEventListener('mouseenter', stopAutoPlay);
+        sliderWrapper.addEventListener('mouseleave', startAutoPlay);
+
+        // Start autoplay on page load
+        startAutoPlay();
+    </script>
+
+
+
+<!-- Popular Category Section -->
+<section class="py-12 md:py-20 px-4 md:px-8 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-12">
+            <div class="mb-6 md:mb-0">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <span class="text-blue-500">POPULAR</span>
+                    <span class="text-gray-900"> CATEGORY</span>
+                </h2>
+                <div class="inline-block bg-blue-500 text-white px-6 py-2 rounded-sm font-semibold text-sm md:text-base">
+                    Select your categories
+                </div>
+            </div>
+            <a href="#" class="text-blue-500 font-semibold text-sm md:text-base hover:text-blue-600 transition-colors mt-4 md:mt-0 inline-flex items-center gap-1">
+                View All <i class="ri-arrow-right-s-line"></i>
+            </a>
+        </div>
+
+        <!-- Category Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 md:gap-6">
+
+            <!-- Card 1 -->
+            <a href="bangla-version.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/773b693b-677a-484f-9698-6b0afbea0b53" alt="" class="w-20">
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Bangla Version</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">1060 Tuitions</p>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="english-medium.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                  <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/2a7a219d-a648-461d-af66-1ce7f146b3ce" alt="" class="w-20">
+                   <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">English Medium</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">496 Tuitions</p>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="english-version.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                       <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/ffe97e4d-2c75-4a95-aaec-0daeed116939" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">English Version</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">367 Tuitions</p>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="admission-test.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                 <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/8c309e25-dbb8-421f-a13e-ab61f50d38c6" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Admission Test</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">29 Tuitions</p>
+            </a>
+
+            <!-- Card 5 -->
+            <a href="pre-school.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                 <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/c92f2817-44dd-42b0-8d4b-079634d3cf70" alt="">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Pre School</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">17 Tuitions</p>
+            </a>
+
+            <!-- Card 6 -->
+            <a href="madrasha-board.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                  <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/977783e4-eca5-4ef8-bd60-5563f229a177" alt="" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Madrasha Board</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">15 Tuitions</p>
+            </a>
+
+            <!-- Card 7 -->
+            <a href="religious-studies.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/d5c4ac06-a890-45b8-a6d3-3e415b4c6afd" alt="" class="w-20">
+                    </div>
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Religious Studies</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">13 Tuitions</p>
+            </a>
+
+            <!-- Card 8 -->
+            <a href="test-preparation.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                 <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/29b07982-2fc1-4ef7-ba57-164f313ce90e" alt="" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Test Preparation</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">12 Tuitions</p>
+            </a>
+
+            <!-- Card 9 -->
+            <a href="language-learning.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/ec7eb7c6-9ae9-4d67-9c5f-0437ceafc7f7" alt="" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Language Learning</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">9 Tuitions</p>
+            </a>
+
+            <!-- Card 10 -->
+            <a href="arts-crafts.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                  <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/f055183f-aef2-45be-aacd-3ce5a52a57f5" alt="" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Arts & Crafts</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">6 Tuitions</p>
+            </a>
+
+            <!-- Card 11 -->
+            <a href="diploma.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                   <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/9f13a17f-d045-47df-a774-377d09b5cf26" alt="" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Diploma</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">1 Tuitions</p>
+            </a>
+
+            <!-- Card 12 -->
+            <a href="special-development.html" class="bg-white rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 group cursor-pointer block">
+                <div class="flex justify-between items-start mb-4">
+                   <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/cf9ce140-7d07-4a88-a0cc-5f726f923fbc" alt="" class="w-20">
+                    <i class="ri-arrow-right-up-line text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 mb-1 text-sm md:text-base">Special Development</h3>
+                <p class="text-blue-500 text-xs md:text-sm font-semibold">1 Tuitions</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+  <style>
+    .area-slider::-webkit-scrollbar {
+      display: none;
+    }
+    .slide-btn {
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      padding: 10px;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    .slide-btn:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+
+
+
+  <!-- AREA BASED TUITION SECTION -->
+  <section class="py-16 px-4 md:px-8 lg:px-16">
+    <div class="max-w-7xl mx-auto relative">
+
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          <span class="text-blue-500">AREA BASED</span>
+          <span class="text-gray-900"> TUITION</span>
+        </h2>
+        <div class="flex justify-center mb-6">
+          <div class="bg-blue-500 text-white px-6 py-2 rounded-sm font-semibold transform -rotate-2">
+            Select your area
+          </div>
+        </div>
+      </div>
+
+      <!-- View All Button -->
+      <div class="flex justify-end mb-6">
+        <button class="border-2 border-blue-500 text-blue-500 px-4 py-2 rounded hover:bg-orange-50 transition-colors font-semibold flex items-center gap-1">
+          View All
+          <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+
+      <!-- 12 Clickable Cards Section -->
+<div class="flex gap-4 overflow-x-auto pb-4">
+
+  <!-- CARD 1 -->
+  <a href="mohammadpur.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/01be17ed-e0e0-46fa-a24d-ce4a1da96712" alt="Mohammadpur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Mohammadpur</h3>
+      <p class="text-blue-500 font-semibold text-sm">169 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 2 -->
+  <a href="uttara.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/fc7c49f4-3c32-4c5f-98e0-56a55ca173a0" alt="Uttara" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Uttara</h3>
+      <p class="text-blue-500 font-semibold text-sm">133 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 3 -->
+  <a href="mirpur-1.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/1e6aac0d-eb28-4413-8c59-444407cd6692" alt="Mirpur 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Mirpur 1</h3>
+      <p class="text-blue-500 font-semibold text-sm">66 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 4 -->
+  <a href="khilgaon.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/7b7b711b-bdee-465a-bf61-48d9ae07104c" alt="Khilgaon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Khilgaon</h3>
+      <p class="text-blue-500 font-semibold text-sm">52 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 5 -->
+  <a href="mirpur-12.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/0bfed4e9-8f8e-40aa-914f-621ece1949b1" alt="Mirpur 12" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Mirpur 12</h3>
+      <p class="text-blue-500 font-semibold text-sm">47 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 6 -->
+  <a href="mirpur-2.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/0bfed4e9-8f8e-40aa-914f-621ece1949b1" alt="Mirpur 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Mirpur 2</h3>
+      <p class="text-blue-500 font-semibold text-sm">43 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 7 -->
+  <a href="dhanmondi.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/4024ba6d-938b-4ae2-a614-238b4c2f098b" alt="Dhanmondi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Dhanmondi</h3>
+      <p class="text-blue-500 font-semibold text-sm">43 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 8 -->
+  <a href="adabar.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/175226d3-46b2-48d3-adb1-72b416145da3" alt="Adabar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Adabar</h3>
+      <p class="text-blue-500 font-semibold text-sm">40 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 9 -->
+  <a href="dhaka-cantonment.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/0bfed4e9-8f8e-40aa-914f-621ece1949b1" alt="Dhaka Cantonment" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Dhaka Cantonment</h3>
+      <p class="text-blue-500 font-semibold text-sm">39 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 10 -->
+  <a href="rampura.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/0bfed4e9-8f8e-40aa-914f-621ece1949b1" alt="Rampura" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Rampura</h3>
+      <p class="text-blue-500 font-semibold text-sm">38 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 11 -->
+  <a href="farmgate.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/6e250a29-fdaf-425c-9baa-803691222ca9" alt="Farmgate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Farmgate</h3>
+      <p class="text-blue-500 font-semibold text-sm">37 Tuitions</p>
+    </div>
+  </a>
+
+  <!-- CARD 12 -->
+  <a href="bashundhara.html" class="min-w-[220px] sm:min-w-[240px] bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+    <div class="relative h-40 overflow-hidden bg-gray-200">
+      <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/0bfed4e9-8f8e-40aa-914f-621ece1949b1" alt="Bashundhara Residential Area" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute top-3 right-3 bg-blue-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <i class="ri-arrow-right-up-line text-lg"></i>
+      </div>
+    </div>
+    <div class="p-4">
+      <h3 class="font-bold text-gray-900 text-sm mb-1">Bashundhara Residential Area</h3>
+      <p class="text-blue-500 font-semibold text-sm">36 Tuitions</p>
+    </div>
+  </a>
+
+</div>
+
+      </div>
+    </div>
+  </section>
+  
+  
+  
+    <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl sm:text-5xl font-bold mb-4">
+                <span class="text-orange-500">RECENT</span>
+                <span class="text-gray-800">TUITION OFFER</span>
+            </h1>
+            <div class="inline-block bg-orange-500 text-white px-6 py-2 rounded-md font-semibold transform -rotate-2">
+                Find your tuition
+            </div>
+            <div class="flex justify-end mt-6 mr-4">
+                <button class="border-2 border-orange-500 text-orange-500 px-4 py-2 rounded font-semibold hover:bg-orange-50 transition">
+                    View All →
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-orange-500 mb-4">DIVISIONAL TUITION</h3>
+                        <div class="space-y-3">
+                          <a href="dhaka.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Dhaka</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">1883</span>
+</a>
+
+<a href="chattogram.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Chattogram</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">29</span>
+</a>
+
+<a href="barihal.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Barihal</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">14</span>
+</a>
+
+<a href="khulna.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Khulna</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">13</span>
+</a>
+
+<a href="sylhet.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Sylhet</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">10</span>
+</a>
+
+<a href="rajshahi.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Rajshahi</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">10</span>
+</a>
+
+<a href="rangpur.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Rangpur</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">5</span>
+</a>
+
+<a href="online.html" class="flex justify-between items-center p-3 hover:bg-gray-50 rounded cursor-pointer transition">
+  <span class="text-gray-700 font-medium">Online</span>
+  <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">5</span>
+</a>
+
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Section -->
+                <div class="lg:col-span-3">
+                    <div class="relative">
+                        <!-- Carousel Container -->
+                        <div class="overflow-hidden rounded-lg">
+                            <div class="carousel-wrapper" id="carouselWrapper">
+                                <!-- Card 1 -->
+                                <div class="carousel-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-3">
+                                    <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow h-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-green-400 to-green-500 p-4 text-white">
+                                            <div class="flex justify-between items-start">
+                                                <span class="text-xs font-bold bg-green-600 px-3 py-1 rounded">HOME TUITION</span>
+                                                <span class="text-xs font-bold">ID: 25123</span>
+                                            </div>
+                                            <p class="text-xs mt-2 opacity-90">1 day ago</p>
+                                        </div>
+                                        <div class="p-5">
+                                            <h3 class="font-bold text-gray-800 mb-4 text-sm">Need a <span class="text-orange-500">Female</span> Tutor for English Version, Mirpur 12, Dhaka</h3>
+                                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-open-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Category</p>
+                                                        <p class="text-sm font-semibold text-gray-800">English Version</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-graduation-cap-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Class</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Class-9</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-mark-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Subject</p>
+                                                        <p class="text-sm font-semibold text-gray-800">General Math</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-calendar-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Day</p>
+                                                        <p class="text-sm font-semibold text-gray-800">4 Days/Week</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-map-pin-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Location</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Mirpur 12</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-money-dollar-circle-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Tuition Fee</p>
+                                                        <p class="text-sm font-semibold text-gray-800">6500 Tk</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex gap-2 pt-4 border-t">
+                                                <button class="flex-1 flex items-center justify-center gap-2 text-green-600 hover:bg-green-50 py-2 rounded transition text-sm font-semibold">
+                                                    <i class="ri-share-forward-line"></i> Share
+                                                </button>
+                                              <a href="job-detail.html" class="flex-1 bg-orange-500 text-white hover:bg-orange-600 py-2 rounded transition text-sm font-semibold text-center inline-block">
+    More Details
+</a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div class="carousel-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-3">
+                                    <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow h-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-blue-400 to-blue-500 p-4 text-white">
+                                            <div class="flex justify-between items-start">
+                                                <span class="text-xs font-bold bg-blue-600 px-3 py-1 rounded">ONLINE TUITION</span>
+                                                <span class="text-xs font-bold">ID: 25124</span>
+                                            </div>
+                                            <p class="text-xs mt-2 opacity-90">2 days ago</p>
+                                        </div>
+                                        <div class="p-5">
+                                            <h3 class="font-bold text-gray-800 mb-4 text-sm">Need a <span class="text-orange-500">Male</span> Tutor for Physics, Gulshan, Dhaka</h3>
+                                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-open-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Category</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Science</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-graduation-cap-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Class</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Class-10</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-mark-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Subject</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Physics</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-calendar-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Day</p>
+                                                        <p class="text-sm font-semibold text-gray-800">3 Days/Week</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-map-pin-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Location</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Gulshan</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-money-dollar-circle-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Tuition Fee</p>
+                                                        <p class="text-sm font-semibold text-gray-800">5000 Tk</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex gap-2 pt-4 border-t">
+                                                <button class="flex-1 flex items-center justify-center gap-2 text-blue-600 hover:bg-blue-50 py-2 rounded transition text-sm font-semibold">
+                                                    <i class="ri-share-forward-line"></i> Share
+                                                </button>
+                                               <a href="job-detail.html" class="flex-1 bg-orange-500 text-white hover:bg-orange-600 py-2 rounded transition text-sm font-semibold text-center inline-block">
+    More Details
+</a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 3 -->
+                                <div class="carousel-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-3">
+                                    <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow h-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-purple-400 to-purple-500 p-4 text-white">
+                                            <div class="flex justify-between items-start">
+                                                <span class="text-xs font-bold bg-purple-600 px-3 py-1 rounded">HOME TUITION</span>
+                                                <span class="text-xs font-bold">ID: 25125</span>
+                                            </div>
+                                            <p class="text-xs mt-2 opacity-90">3 days ago</p>
+                                        </div>
+                                        <div class="p-5">
+                                            <h3 class="font-bold text-gray-800 mb-4 text-sm">Need a <span class="text-orange-500">Female</span> Tutor for Bangla, Dhanmondi, Dhaka</h3>
+                                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-open-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Category</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Bangla</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-graduation-cap-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Class</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Class-8</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-mark-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Subject</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Bangla</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-calendar-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Day</p>
+                                                        <p class="text-sm font-semibold text-gray-800">2 Days/Week</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-map-pin-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Location</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Dhanmondi</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-money-dollar-circle-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Tuition Fee</p>
+                                                        <p class="text-sm font-semibold text-gray-800">4500 Tk</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex gap-2 pt-4 border-t">
+                                                <button class="flex-1 flex items-center justify-center gap-2 text-purple-600 hover:bg-purple-50 py-2 rounded transition text-sm font-semibold">
+                                                    <i class="ri-share-forward-line"></i> Share
+                                                </button>
+                                              <a href="job-detail.html" class="flex-1 bg-orange-500 text-white hover:bg-orange-600 py-2 rounded transition text-sm font-semibold text-center inline-block">
+    More Details
+</a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4 -->
+                                <div class="carousel-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-3">
+                                    <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow h-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-red-400 to-red-500 p-4 text-white">
+                                            <div class="flex justify-between items-start">
+                                                <span class="text-xs font-bold bg-red-600 px-3 py-1 rounded">HOME TUITION</span>
+                                                <span class="text-xs font-bold">ID: 25126</span>
+                                            </div>
+                                            <p class="text-xs mt-2 opacity-90">4 days ago</p>
+                                        </div>
+                                        <div class="p-5">
+                                            <h3 class="font-bold text-gray-800 mb-4 text-sm">Need a <span class="text-orange-500">Male</span> Tutor for Mathematics, Uttara, Dhaka</h3>
+                                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-open-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Category</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Math</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-graduation-cap-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Class</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Class-11</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-mark-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Subject</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Calculus</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-calendar-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Day</p>
+                                                        <p class="text-sm font-semibold text-gray-800">5 Days/Week</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-map-pin-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Location</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Uttara</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-money-dollar-circle-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Tuition Fee</p>
+                                                        <p class="text-sm font-semibold text-gray-800">7000 Tk</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex gap-2 pt-4 border-t">
+                                                <button class="flex-1 flex items-center justify-center gap-2 text-red-600 hover:bg-red-50 py-2 rounded transition text-sm font-semibold">
+                                                    <i class="ri-share-forward-line"></i> Share
+                                                </button>
+                                              <a href="job-detail.html" class="flex-1 bg-orange-500 text-white hover:bg-orange-600 py-2 rounded transition text-sm font-semibold text-center inline-block">
+    More Details
+</a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 5 -->
+                                <div class="carousel-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-3">
+                                    <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow h-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-indigo-400 to-indigo-500 p-4 text-white">
+                                            <div class="flex justify-between items-start">
+                                                <span class="text-xs font-bold bg-indigo-600 px-3 py-1 rounded">ONLINE TUITION</span>
+                                                <span class="text-xs font-bold">ID: 25127</span>
+                                            </div>
+                                            <p class="text-xs mt-2 opacity-90">5 days ago</p>
+                                        </div>
+                                        <div class="p-5">
+                                            <h3 class="font-bold text-gray-800 mb-4 text-sm">Need a <span class="text-orange-500">Female</span> Tutor for English, Mirpur, Dhaka</h3>
+                                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-open-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Category</p>
+                                                        <p class="text-sm font-semibold text-gray-800">English</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-graduation-cap-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Class</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Class-7</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-mark-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Subject</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Grammar</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-calendar-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Day</p>
+                                                        <p class="text-sm font-semibold text-gray-800">3 Days/Week</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-map-pin-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Location</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Mirpur</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-money-dollar-circle-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Tuition Fee</p>
+                                                        <p class="text-sm font-semibold text-gray-800">5500 Tk</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex gap-2 pt-4 border-t">
+                                                <button class="flex-1 flex items-center justify-center gap-2 text-indigo-600 hover:bg-indigo-50 py-2 rounded transition text-sm font-semibold">
+                                                    <i class="ri-share-forward-line"></i> Share
+                                                </button>
+                                             <a href="job-detail.html" class="flex-1 bg-orange-500 text-white hover:bg-orange-600 py-2 rounded transition text-sm font-semibold text-center inline-block">
+    More Details
+</a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 6 -->
+                                <div class="carousel-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/3 px-3">
+                                    <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow h-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-pink-400 to-pink-500 p-4 text-white">
+                                            <div class="flex justify-between items-start">
+                                                <span class="text-xs font-bold bg-pink-600 px-3 py-1 rounded">HOME TUITION</span>
+                                                <span class="text-xs font-bold">ID: 25128</span>
+                                            </div>
+                                            <p class="text-xs mt-2 opacity-90">6 days ago</p>
+                                        </div>
+                                        <div class="p-5">
+                                            <h3 class="font-bold text-gray-800 mb-4 text-sm">Need a <span class="text-orange-500">Male</span> Tutor for Chemistry, Bashundhara, Dhaka</h3>
+                                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-open-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Category</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Science</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-graduation-cap-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Class</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Class-12</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-book-mark-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Subject</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Chemistry</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-calendar-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Day</p>
+                                                        <p class="text-sm font-semibold text-gray-800">4 Days/Week</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-map-pin-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Location</p>
+                                                        <p class="text-sm font-semibold text-gray-800">Bashundhara</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-start gap-2">
+                                                    <i class="ri-money-dollar-circle-line text-orange-500 text-lg"></i>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500">Tuition Fee</p>
+                                                        <p class="text-sm font-semibold text-gray-800">7500 Tk</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex gap-2 pt-4 border-t">
+                                                <button class="flex-1 flex items-center justify-center gap-2 text-pink-600 hover:bg-pink-50 py-2 rounded transition text-sm font-semibold">
+                                                    <i class="ri-share-forward-line"></i> Share
+                                                </button>
+                                               <a href="job-detail.html" class="flex-1 bg-orange-500 text-white hover:bg-orange-600 py-2 rounded transition text-sm font-semibold text-center inline-block">
+    More Details
+</a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <button id="prevBtn" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-orange-500 hover:bg-orange-600 text-white rounded-full p-2 transition z-10 hidden lg:block">
+                            <i class="ri-arrow-left-s-line text-xl"></i>
+                        </button>
+                        <button id="nextBtn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-orange-500 hover:bg-orange-600 text-white rounded-full p-2 transition z-10 hidden lg:block">
+                            <i class="ri-arrow-right-s-line text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Carousel Indicators -->
+                    <div class="flex justify-center gap-2 mt-6">
+                        <div id="indicators" class="flex gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+	
+	    <div class="min-h-screen flex items-center justify-center px-4 py-12">
+        <div class="max-w-7xl w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-6 lg:space-y-8">
+                    <div>
+                        <h1 Class="text-[50px] text-bolder">Develop Your Skills in a New and Unique Way</h1>
+<p class="text-gray-600 text-base lg:text-lg leading-relaxed">
+    Explore our transformative teaching programs designed to empower learners of all levels. 
+    Whether you’re a beginner or an advanced student, our expert mentors guide you through 
+    personalized lessons, hands-on projects, and creative learning methods that make growth 
+    truly inspiring and enjoyable.
+</p>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg transition-colors duration-300">
+                            Get Started
+                        </button>
+                        <button class="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="ri-arrow-right-line text-lg"></i>
+                            </div>
+                            What's Inside?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Content - Image with Floating Cards -->
+                <div class="relative h-96 lg:h-full min-h-96 flex items-center justify-center">
+                    <!-- Main circular background -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-64 h-64 lg:w-80 lg:h-80 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 opacity-20 blur-3xl"></div>
+                    </div>
+
+                    <!-- Woman image placeholder -->
+                    <div class="relative z-10 flex justify-center">
+                        <img src="https://plus.unsplash.com/premium_photo-1675859364853-edd26ec28a40?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=387" alt="Woman with laptop" class="w-48 lg:w-64 h-auto object-cover rounded-2xl shadow-lg">
+                    </div>
+
+                    <!-- Floating Card 1 - Top Left -->
+                    <div class="absolute top-8 left-0 lg:left-4 z-20 bg-white rounded-xl shadow-lg p-4 w-40 lg:w-48 hover:shadow-xl transition-shadow">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="ri-book-line text-blue-600"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-gray-600">500+ Teachers</span>
+                        </div>
+                        <p class="text-sm text-gray-700 font-medium">Get Hired</p>
+                    </div>
+
+                    <!-- Floating Card 2 - Top Right -->
+                    <div class="absolute top-20 right-0 lg:right-4 z-20 bg-white rounded-xl shadow-lg p-4 w-40 lg:w-48 hover:shadow-xl transition-shadow">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="ri-user-line text-blue-600"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-gray-600">10K+ Students</span>
+                        </div>
+                        <p class="text-sm text-gray-700 font-medium">Active Learners</p>
+                    </div>
+
+                    <!-- Floating Card 3 - Bottom Left -->
+                    <div class="absolute bottom-12 left-0 lg:left-8 z-20 bg-white rounded-xl shadow-lg p-4 w-40 lg:w-48 hover:shadow-xl transition-shadow">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="ri-star-line text-blue-600"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-gray-600">4.8 Rating</span>
+                        </div>
+                        <p class="text-sm text-gray-700 font-medium">Highly Rated</p>
+                    </div>
+
+                    <!-- Floating Card 4 - Bottom Right -->
+                    <div class="absolute bottom-8 right-0 lg:right-8 z-20 bg-white rounded-xl shadow-lg p-4 w-40 lg:w-48 hover:shadow-xl transition-shadow">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="ri-award-line text-blue-600"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-gray-600">Certificates</span>
+                        </div>
+                        <p class="text-sm text-gray-700 font-medium">Get Certified</p>
+                    </div>
+
+                    <!-- Decorative dots -->
+                    <div class="absolute top-12 right-8 w-3 h-3 rounded-full bg-blue-400 opacity-60"></div>
+                    <div class="absolute bottom-24 left-12 w-2 h-2 rounded-full bg-blue-300 opacity-60"></div>
+                    <div class="absolute top-1/3 right-4 w-2 h-2 rounded-full bg-blue-500 opacity-60"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+
+ 
+   <section class="py-10">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      
+      <!-- Card 1 -->
+      <div class="bg-white rounded-lg shadow-sm py-6 transition hover:shadow-md">
+        <h2 class="text-3xl font-bold text-sky-500 counter" data-target="27855">0</h2>
+        <p class="text-gray-600 mt-2 text-sm font-medium">Appointed Tuitions</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-lg shadow-sm py-6 transition hover:shadow-md">
+        <h2 class="text-3xl font-bold text-sky-500 counter" data-target="87">0</h2>
+        <p class="text-gray-600 mt-2 text-sm font-medium">Pending Tuitions</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-lg shadow-sm py-6 transition hover:shadow-md">
+        <h2 class="text-3xl font-bold text-sky-500 counter" data-target="201763">0</h2>
+        <p class="text-gray-600 mt-2 text-sm font-medium">Total Tutors</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bg-white rounded-lg shadow-sm py-6 transition hover:shadow-md">
+        <h2 class="text-3xl font-bold text-sky-500 counter" data-target="2350">0</h2>
+        <p class="text-gray-600 mt-2 text-sm font-medium">Live Tuitions</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const counters = document.querySelectorAll('.counter');
+
+    const startCounting = (counter) => {
+      const target = +counter.getAttribute('data-target');
+      const duration = 2000; // total duration in ms
+      const step = target / (duration / 16); // 60fps smooth
+      let current = 0;
+
+      const updateCounter = () => {
+        current += step;
+        if (current < target) {
+          counter.innerText = Math.floor(current);
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.innerText = target.toLocaleString();
+        }
+      };
+
+      updateCounter();
+    };
+
+    // Run animation when section is visible
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCounting(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => observer.observe(counter));
+  </script>
+ 
+ 
+ 
+
+
+  <!-- Testimonials Section -->
+<section class="bg-gradient-to-br from-blue-50 to-blue-100 py-20 px-4 md:px-8">
+  <div class="max-w-7xl mx-auto text-center">
+    
+    <!-- Section Header -->
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      What Our Students Say
+    </h2>
+    <p class="text-gray-600 text-lg mb-12 max-w-2xl mx-auto">
+      Discover how learners found their perfect teachers through our platform.
+    </p>
+
+    <!-- Testimonial Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Card 1 -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 hover:-translate-y-2 transition-all duration-300">
+        <div class="flex justify-center mb-4">
+          <img src="https://i.pravatar.cc/100?img=32" alt="User 1" class="w-20 h-20 rounded-full border-4 border-blue-300 shadow-md">
+        </div>
+        <p class="text-gray-700 italic mb-6">
+          “This platform made it incredibly easy to find a teacher who truly understands my learning pace. Highly recommend!”
+        </p>
+        <div class="flex justify-center mb-3 text-blue-500">
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-half-line"></i>
+        </div>
+        <h3 class="font-semibold text-gray-900 text-lg">Sarah Binte masood</h3>
+        <p class="text-gray-500 text-sm">Student, English Literature</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 hover:-translate-y-2 transition-all duration-300">
+        <div class="flex justify-center mb-4">
+          <img src="https://i.pravatar.cc/100?img=12" alt="User 2" class="w-20 h-20 rounded-full border-4 border-blue-300 shadow-md">
+        </div>
+        <p class="text-gray-700 italic mb-6">
+          “The best part is how personalized the experience feels. Every teacher here is passionate and well-trained.”
+        </p>
+        <div class="flex justify-center mb-3 text-blue-500">
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+        </div>
+        <h3 class="font-semibold text-gray-900 text-lg">Leena</h3>
+        <p class="text-gray-500 text-sm">High School Student</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 hover:-translate-y-2 transition-all duration-300">
+        <div class="flex justify-center mb-4">
+          <img src="https://i.pravatar.cc/100?img=45" alt="User 3" class="w-20 h-20 rounded-full border-4 border-blue-300 shadow-md">
+        </div>
+        <p class="text-gray-700 italic mb-6">
+          “Finding the right mentor has never been this smooth. This platform is a game-changer for both teachers and students.”
+        </p>
+        <div class="flex justify-center mb-3 text-blue-500">
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-fill"></i>
+          <i class="ri-star-line"></i>
+        </div>
+        <h3 class="font-semibold text-gray-900 text-lg">Jubayer ahmed</h3>
+        <p class="text-gray-500 text-sm">Language Learner</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer Section -->
+<footer class="bg-[#1b0f08] text-gray-300 py-12 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+    
+    <!-- Left: About -->
+    <div>
+      <div class="flex items-center mb-4">
+        <img src="logo.png" alt="Tutor Provide Logo" class="w-12 h-12 mr-2">
+        <div>
+          <h2 class="text-xl font-bold text-white">TutorBangladesh</h2>
+          <p class="text-sm text-gray-400">Find, Learn & Grow</p>
+        </div>
+      </div>
+      <p class="text-sm leading-relaxed">
+        Tutor Bangladesh – Fast, Reliable, and Personalized Tutor Matching Platform.
+        We connect students with qualified & verified tutors within 24 hours, ensuring a seamless learning experience.
+        With a network of 200,000+ tutors and 80,000+ guardians, we provide a safe and trusted way to find the perfect mentor for success.
+      </p>
+    </div>
+
+    <!-- Middle: Address -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">ADDRESS</h3>
+      <p class="mb-2">Mirpur, Dhaka</p>
+      <p class="mb-2"><i class="ri-phone-line text-orange-400"></i> +8801738088205</p>
+      <p class="mb-2"><i class="ri-mail-line text-orange-400"></i>tutorbangladesh6@gmail.com</p>
+      <p class="mb-2">Trade licence No: <span class="text-gray-400">TRAD/DNCC/004085/2024</span></p>
+      <p class="mb-6">TIN: <span class="text-gray-400">126500475731</span></p>
+
+      <!-- Social Icons -->
+      <div class="flex gap-4">
+        <a href="#" class="text-blue-400 hover:text-blue-500 text-xl"><i class="ri-facebook-fill"></i></a>
+        <a href="#" class="text-sky-400 hover:text-sky-500 text-xl"><i class="ri-twitter-fill"></i></a>
+        <a href="#" class="text-blue-600 hover:text-blue-700 text-xl"><i class="ri-linkedin-fill"></i></a>
+        <a href="#" class="text-red-500 hover:text-red-600 text-xl"><i class="ri-youtube-fill"></i></a>
+        <a href="#" class="text-pink-500 hover:text-pink-600 text-xl"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+
+    <!-- Right: Quick Links -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white transition">Our Tutors</a></li>
+        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Team</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Mission Vision</a></li>
+        <li><a href="#" class="hover:text-white transition">Login</a></li>
+        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-white transition">Privacy & Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Line -->
+  <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400">
+    Copyright © 2025 
+    <span class="text-white font-medium">tutorprovide.com</span> All Rights Reserved
+  </div>
+</footer>
+<!-- Fixed Right Side Button -->
+<a href="post-tution.html" target="_blank" class="fixed right-4 bottom-[120px] flex items-center bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-full shadow-lg transition-all z-50">
+    <!-- Button Text -->
+    <span class="font-semibold text-sm">Tutor Request</span>
+</a>
+
+<a href="https://wa.me/8801677838138" target="_blank" class="fixed right-4 bottom-8 flex items-center text-white py-2 px-4 rounded-full shadow-lg transition-all z-50">
+    <!-- Button Text -->
+    <img src="wp.jpg" Class="w-[50px] h-13">
+</a>
+
+ <script>
+    const slider = document.getElementById('slider');
+    const slides = slider.children;
+    let index = 0;
+
+    document.getElementById('next').addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      slider.style.transform = `translateX(-${index * 100}%)`;
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      slider.style.transform = `translateX(-${index * 100}%)`;
+    });
+
+    function openDetails() {
+      window.location.href = "details.html";
+    }
+  </script>
+<script>
+
+		
+		
+		
+		
+		// tution page js codes
+		
+		  function openFilterModal() {
+            document.getElementById('filterModal').classList.remove('hidden');
+        }
+
+        function closeFilterModal() {
+            document.getElementById('filterModal').classList.add('hidden');
+        }
+
+        function applyFilter() {
+            console.log('[v0] Filter applied');
+            closeFilterModal();
+        }
+
+        function clearFilter() {
+            console.log('[v0] Filter cleared');
+            document.querySelectorAll('input, select').forEach(el => {
+                if (el.type === 'date') el.value = '';
+                else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+            });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('filterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFilterModal();
+            }
+        });
+</script>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let isOpen = false;
+
+        hamburger.addEventListener('click', () => {
+            isOpen = !isOpen;
+            hamburger.classList.toggle('active');
+            
+            if (isOpen) {
+                mobileMenu.classList.remove('hidden', 'menu-exit');
+                mobileMenu.classList.add('menu-enter');
+            } else {
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Close menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isOpen = false;
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            });
+        });
+
+
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>

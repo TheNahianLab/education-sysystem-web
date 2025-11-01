@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor - BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.min.css">
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    
+<header class="bg-gradient-to-r from-blue-50 to-blue-100 shadow-md border-b border-blue-200 fixed top-0 left-0 w-full z-50">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+
+      <!-- Logo -->
+    <div class="flex items-center flex-shrink-0">
+  <img 
+    src="logo-removebg-preview.png" 
+    alt="Tutor BD Logo"
+    class="h-[12rem] md:h-[14rem]"
+  >
+</div>
+
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Home</a>
+        <a href="tution.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Tution Boards</a>
+        <a href="about.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">About</a>
+        <a href="tutor.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Our Tutors</a>
+        <a href="gallery.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Galleries</a>
+      </nav>
+
+      <!-- Right Section -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Log In -->
+        <a href="login.html" class="px-1.5 sm:px-2 py-2 text-blue-600 font-semibold text-xs sm:text-sm border-2 border-blue-600 rounded-lg hover:bg-blue-50 hover:border-blue-700 transition duration-200 shadow-sm whitespace-nowrap">
+          Log In
+        </a>
+
+
+        <a href="signup.html" class="px-2 sm:px-1 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold text-xs sm:text-sm rounded-lg shadow-md hover:shadow-lg hover:from-blue-600 hover:to-blue-700 transition duration-200 whitespace-nowrap">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- Hamburger Button (Placed completely outside, right edge) -->
+      <div class="ml-3 lg:hidden flex-shrink-0">
+        <button id="hamburger" class="flex flex-col gap-1.5 cursor-pointer p-2 border border-gray-300 rounded-md hover:bg-blue-100 transition">
+          <span class="line1 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+          <span class="line2 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+          <span class="line3 w-6 h-0.5 bg-gray-800 block transition-all duration-300"></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobileMenu" class="hidden lg:hidden absolute left-0 top-full w-full bg-white shadow-lg border-t border-blue-200 z-40">
+    <div class="px-4 py-4 space-y-2">
+      <a href="index.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Home</a>
+      <a href="tution.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Tuition Boards</a>
+      <a href="about.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">About</a>
+      <a href="tutor.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Our Tutors</a>
+      <a href="gallery.html" class="block text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition font-medium py-2.5 px-3 rounded-lg">Galleries</a>
+
+      <div class="pt-3 border-t border-blue-200">
+        <a href="login.html" class="block text-blue-600 font-semibold border border-blue-600 rounded-lg py-2.5 px-3 mb-2 text-center hover:bg-blue-50 transition">Log In</a>
+        <a href="signup.html" class="block bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-lg py-2.5 px-3 text-center hover:from-blue-600 hover:to-blue-700 transition">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Page padding so content isn’t hidden -->
+<style>
+  body {
+    padding-top: 80px;
+  }
+
+  /* Hamburger animation */
+  #hamburger.active .line1 {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  #hamburger.active .line2 {
+    opacity: 0;
+  }
+  #hamburger.active .line3 {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Smooth dropdown */
+  #mobileMenu {
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+  }
+  #mobileMenu.show {
+    transform: scaleY(1);
+  }
+</style>
+
+
+
+
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-400 py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">About Us</h1>
+            <p class="text-blue-100 text-lg">Learn more about our mission and vision</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <img src="https://tutorprovide.com/assets/out1-BNB3rFGN.png" alt="Mission" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">We're on a mission to solve a large problem of our society</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Explore a transformative approach to skill development on our online learning platform. Uncover a new realm of possibilities and elevate your expertise in diverse fields.</p>
+                    <div class="bg-blue-50 p-6 rounded-lg mb-6">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">500k+</div>
+                        <p class="text-gray-700">Students Enrolled</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Technology Started -->
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">How technology started</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <i class="ri-lightbulb-line text-3xl text-blue-600 mr-4"></i>
+                        <h3 class="text-xl font-bold text-gray-900">Innovation & Vision</h3>
+                    </div>
+                    <p class="text-gray-600">We started with a vision to revolutionize online education and make quality tutoring accessible to everyone.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <i class="ri-rocket-line text-3xl text-blue-600 mr-4"></i>
+                        <h3 class="text-xl font-bold text-gray-900">Growth & Expansion</h3>
+                    </div>
+                    <p class="text-gray-600">From a small startup to a leading platform, we've grown exponentially while maintaining our commitment to quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">Guardians all over the Bangladesh trust <span class="text-blue-600">Tutor BD</span> to find their Home Tutor</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                <div class="bg-blue-50 p-6 rounded-lg text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">2798</div>
+                    <p class="text-gray-600 text-sm">Active Tutors</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-lg text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">8</div>
+                    <p class="text-gray-600 text-sm">Years Experience</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-lg text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">16485</div>
+                    <p class="text-gray-600 text-sm">Happy Students</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-lg text-center">
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">215</div>
+                    <p class="text-gray-600 text-sm">Success Stories</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Mission -->
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Our Mission</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed">We are committed to providing quality education and connecting students with qualified tutors. Our mission is to make education accessible, affordable, and effective for everyone.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <img src="https://tutorprovide.com/assets/mission1-CiGJTy0-.png" alt="Mission 1" class="rounded-lg shadow-lg w-full">
+                <img src="https://tutorprovide.com/assets/mission2-B57VX0PZ.png" alt="Mission 2" class="rounded-lg shadow-lg w-full">
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Our Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-lg text-center">
+                    <i class="ri-lightbulb-flash-line text-4xl text-blue-600 mb-4 block"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Innovation</h3>
+                    <p class="text-gray-600">We constantly innovate to provide the best learning experience.</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-lg text-center">
+                    <i class="ri-arrow-up-line text-4xl text-blue-600 mb-4 block"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Growth</h3>
+                    <p class="text-gray-600">We believe in continuous growth and development for all.</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-lg text-center">
+                    <i class="ri-hand-heart-line text-4xl text-blue-600 mb-4 block"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Ownership</h3>
+                    <p class="text-gray-600">We take ownership of our responsibilities and commitments.</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-lg text-center">
+                    <i class="ri-team-line text-4xl text-blue-600 mb-4 block"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Team Work</h3>
+                    <p class="text-gray-600">We work together to achieve common goals.</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-lg text-center">
+                    <i class="ri-global-line text-4xl text-blue-600 mb-4 block"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Community</h3>
+                    <p class="text-gray-600">We build a strong community of learners and educators.</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-lg text-center">
+                    <i class="ri-emotion-smile-line text-4xl text-blue-600 mb-4 block"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Positivity</h3>
+                    <p class="text-gray-600">We maintain a positive attitude in everything we do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Management Team -->
+    <section class="py-16 md:py-24 bg-gradient-to-r from-blue-600 to-blue-400">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">Our Management Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Manager 1" class="w-full h-64 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">MD. Saiful Islam</h3>
+                        <p class="text-blue-600 font-semibold mb-4">Founder & CEO</p>
+                        <div class="flex justify-center gap-4">
+                            <a href="#" class="text-blue-600 hover:text-blue-700"><i class="ri-facebook-line text-xl"></i></a>
+                            <a href="#" class="text-blue-600 hover:text-blue-700"><i class="ri-twitter-line text-xl"></i></a>
+                            <a href="#" class="text-blue-600 hover:text-blue-700"><i class="ri-linkedin-line text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Manager 2" class="w-full h-64 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Qazi Mizanur Rahman</h3>
+                        <p class="text-blue-600 font-semibold mb-4">Co-Founder & CTO</p>
+                        <div class="flex justify-center gap-4">
+                            <a href="#" class="text-blue-600 hover:text-blue-700"><i class="ri-facebook-line text-xl"></i></a>
+                            <a href="#" class="text-blue-600 hover:text-blue-700"><i class="ri-twitter-line text-xl"></i></a>
+                            <a href="#" class="text-blue-600 hover:text-blue-700"><i class="ri-linkedin-line text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Team -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Our Executive Team</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Md. Karim</h4>
+                        <p class="text-blue-600 text-xs">Director</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Fatima Ahmed</h4>
+                        <p class="text-blue-600 text-xs">Manager</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Priya Roy</h4>
+                        <p class="text-blue-600 text-xs">Coordinator</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Aisha Khan</h4>
+                        <p class="text-blue-600 text-xs">Specialist</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Riya Sharma</h4>
+                        <p class="text-blue-600 text-xs">Advisor</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Briny Akter</h4>
+                        <p class="text-blue-600 text-xs">Executive</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Sabina Akter</h4>
+                        <p class="text-blue-600 text-xs">Officer</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg overflow-hidden text-center hover:shadow-lg transition">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/339b7032-77ae-4cb8-bbff-9a3741cfbea6" alt="Team Member" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-900 text-sm">Afifa Akter</h4>
+                        <p class="text-blue-600 text-xs">Coordinator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Partners -->
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Our Partners</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition text-center">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/115cc287-75e4-43b4-aadb-f01c95c4d7b2" alt="Partner 1" class="h-16 mx-auto">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition text-center">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/50b99a14-2f13-47b2-bfd9-4cc6d2e34ff6" alt="Partner 2" class="h-16 mx-auto">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition text-center">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/ecf94464-582f-4e2c-9185-fd6e5b70b96e" alt="Partner 3" class="h-16 mx-auto">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition text-center">
+                    <img src="https://tutor-provide-primary.ap-south-1.linodeobjects.com/production/public/5e906a1e-7bd2-4631-8ae2-953d35bf9b2e" alt="Partner 4" class="h-16 mx-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Footer Section -->
+<footer class="bg-[#1b0f08] text-gray-300 py-12 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+    
+    <!-- Left: About -->
+    <div>
+      <div class="flex items-center mb-4">
+        <img src="logo.png" alt="Tutor Provide Logo" class="w-45 h-12 mr-2">
+        <div>
+          <h2 class="text-xl font-bold text-white">TutorBangladesh</h2>
+          <p class="text-sm text-gray-400">Find, Learn & Grow</p>
+        </div>
+      </div>
+      <p class="text-sm leading-relaxed">
+        Tutor Bangladesh – Fast, Reliable, and Personalized Tutor Matching Platform.
+        We connect students with qualified & verified tutors within 24 hours, ensuring a seamless learning experience.
+        With a network of 200,000+ tutors and 80,000+ guardians, we provide a safe and trusted way to find the perfect mentor for success.
+      </p>
+    </div>
+
+    <!-- Middle: Address -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">ADDRESS</h3>
+      <p class="mb-2">Mirpur, Dhaka</p>
+      <p class="mb-2"><i class="ri-phone-line text-orange-400"></i> +8801738088205</p>
+      <p class="mb-2"><i class="ri-mail-line text-orange-400"></i>tutorbangladesh6@gmail.com</p>
+      <p class="mb-2">Trade licence No: <span class="text-gray-400">TRAD/DNCC/004085/2024</span></p>
+      <p class="mb-6">TIN: <span class="text-gray-400">126500475731</span></p>
+
+      <!-- Social Icons -->
+      <div class="flex gap-4">
+       
+        <a href="#" class="text-sky-400 hover:text-sky-500 text-xl"><i class="ri-twitter-fill"></i></a>
+        <a href="#" class="text-blue-600 hover:text-blue-700 text-xl"><i class="ri-linkedin-fill"></i></a>
+        <a href="#" class="text-red-500 hover:text-red-600 text-xl"><i class="ri-youtube-fill"></i></a>
+        <a href="#" class="text-pink-500 hover:text-pink-600 text-xl"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+
+    <!-- Right: Quick Links -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white transition">Our Tutors</a></li>
+        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Team</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Mission Vision</a></li>
+        <li><a href="#" class="hover:text-white transition">Login</a></li>
+        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-white transition">Privacy & Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Line -->
+  <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400">
+    Copyright © 2025 
+    <span class="text-white font-medium">TutorBangladesh.com</span> All Rights Reserved
+  </div>
+</footer>
+
+<!-- Remix Icon CDN -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<script>
+const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let isOpen = false;
+
+        hamburger.addEventListener('click', () => {
+            isOpen = !isOpen;
+            hamburger.classList.toggle('active');
+            
+            if (isOpen) {
+                mobileMenu.classList.remove('hidden', 'menu-exit');
+                mobileMenu.classList.add('menu-enter');
+            } else {
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Close menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isOpen = false;
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            });
+        });
+
+</script>
+    <script src="script.js"></script>
+</body>
+</html>

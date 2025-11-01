@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor Posts - Tutor Provide</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+  <!-- Mobile Navbar -->
+  <div class="md:hidden flex items-center justify-between p-4 bg-white shadow fixed top-0 left-0 right-0 z-50">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+        <i class="ri-book-open-line text-white text-lg"></i>
+      </div>
+      <h1 class="font-bold text-gray-800 text-lg">Tutor</h1>
+    </div>
+    <button id="menu-btn" class="text-3xl text-gray-600 focus:outline-none">
+      <i class="ri-menu-line"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar"
+    class="fixed top-0 left-0 w-64 bg-white shadow-lg h-full overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-40">
+    <div class="p-6 mt-2 md:mt-0">
+      <div class="flex items-center gap-2 mb-8">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+          <i class="ri-book-open-line text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-gray-800">Tutor</h1>
+          <p class="text-xs text-gray-500">Bangladesh</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4 mb-6">
+        <p class="text-sm text-gray-600 mb-2">Tutor ID</p>
+        <p class="font-bold text-blue-600 mb-3">T-15184</p>
+        <span class="inline-block bg-gray-800 text-white text-xs px-3 py-1 rounded-full">Inactive</span>
+      </div>
+
+      <nav class="space-y-2">
+        <a href="dashboard.html"
+          class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+          <i class="ri-dashboard-line text-lg"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="tutor-posts.html"
+          class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-file-list-line text-lg"></i>
+          <span>Posted Tuition</span>
+        </a>
+        <a href="Payments.html"
+          class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-wallet-line text-lg"></i>
+          <span>Payments</span>
+        </a>
+        <a href="profile-tutor.html"
+          class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-user-settings-line text-lg"></i>
+          <span>Profile Setting</span>
+        </a>
+        <a href="feedback.html"
+          class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-feedback-line text-lg"></i>
+          <span>Feedback</span>
+        </a>
+        <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v"
+          class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-chat-3-line text-lg"></i>
+          <span>Live Chat</span>
+        </a>
+      </nav>
+
+      <div class="mt-8 pt-6 border-t">
+        <div class="bg-blue-50 rounded-lg p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div
+              class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
+              N
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Nahian Lab</p>
+              <p class="text-xs text-gray-500">ID: T-15184</p>
+            </div>
+          </div>
+          <a href="#" class="text-blue-600 text-sm font-medium hover:text-blue-700">View Profile →</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 hidden z-30"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 md:ml-64 mt-14 md:mt-0 p-8 transition-all duration-300">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl shadow-lg p-6 mb-8 flex justify-between items-center text-white">
+      <div>
+        <div class="flex items-center gap-2 text-blue-100 mb-2">
+          <a href="dashboard.html" class="text-blue-200 hover:text-white transition">Dashboard</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span class="text-white font-semibold">Tutor Posts</span>
+        </div>
+        <h1 class="text-3xl font-bold">Tutor Posts</h1>
+      </div>
+      <div class="relative">
+        <i class="ri-notification-line text-3xl cursor-pointer hover:scale-110 transition"></i>
+        <span
+          class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">3</span>
+      </div>
+    </div>
+
+    <!-- Back + Counter -->
+    <div class="flex justify-between items-center mb-6">
+      <div class="flex items-center gap-4">
+        <button class="text-blue-600 hover:text-blue-700 transition">
+          <i class="ri-arrow-left-line text-2xl"></i>
+        </button>
+        <div class="flex items-center gap-2 text-gray-700 bg-white px-4 py-2 rounded-lg shadow-sm">
+          <i class="ri-search-line text-xl text-blue-600"></i>
+          <span class="font-semibold">1884 jobs found</span>
+        </div>
+      </div>
+      <button
+        class="flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-700 bg-white px-4 py-2 rounded-lg shadow-sm transition">
+        <i class="ri-filter-line text-xl"></i>
+        <span>Filter</span>
+      </button>
+    </div>
+
+    <!-- Notification Btn -->
+    <div class="mb-6">
+      <button
+        class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 rounded-lg font-semibold flex items-center gap-2 hover:shadow-lg transition shadow-md">
+        <i class="ri-notification-line"></i>
+        <span>বিজ্ঞপ্তি দেখুন</span>
+      </button>
+    </div>
+
+    <!-- Job Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition p-6 border-l-4 border-blue-600">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex gap-2">
+            <span class="bg-red-500 text-white text-xs px-3 py-1 rounded-full font-semibold">URGENT</span>
+            <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-semibold">HOME TUITION</span>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-gray-600 font-semibold">ID: 35238</p>
+            <p class="text-xs text-gray-500">2 hours ago</p>
+          </div>
+        </div>
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Need a <span class="text-pink-600">Female</span> Tutor for Bangla Version West Nakhalpara, Dhaka</h3>
+
+        <div class="grid grid-cols-3 gap-4 mb-6 bg-gray-50 p-4 rounded-lg">
+          <div class="flex items-start gap-2">
+            <i class="ri-layout-grid-line text-2xl text-blue-600"></i>
+            <div>
+              <p class="text-xs text-gray-600">Category</p>
+              <p class="font-semibold text-gray-800">Bangla Version</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="ri-book-line text-2xl text-blue-600"></i>
+            <div>
+              <p class="text-xs text-gray-600">Class</p>
+              <p class="font-semibold text-gray-800">Class-8</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="ri-file-text-line text-2xl text-blue-600"></i>
+            <div>
+              <p class="text-xs text-gray-600">Subject</p>
+              <p class="font-semibold text-gray-800">General Maths</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="ri-calendar-line text-2xl text-blue-600"></i>
+            <div>
+              <p class="text-xs text-gray-600">Day</p>
+              <p class="font-semibold text-gray-800">4 Days/Week</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="ri-map-pin-line text-2xl text-blue-600"></i>
+            <div>
+              <p class="text-xs text-gray-600">Location</p>
+              <p class="font-semibold text-gray-800">West Nakhalpara</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="ri-money-pound-circle-line text-2xl text-blue-600"></i>
+            <div>
+              <p class="text-xs text-gray-600">Tuition fees</p>
+              <p class="font-semibold text-gray-800">4000 ৳</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <button class="flex items-center gap-2 text-green-600 font-semibold hover:text-green-700 transition">
+            <i class="ri-share-line"></i>
+            <span>Share</span>
+          </button>
+          <a href="#" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition">More Details</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- JS -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>

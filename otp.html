@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify OTP - Tutor BD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.min.css">
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-white flex items-center justify-center min-h-screen px-4">
+
+  <div class="bg-white rounded-2xl shadow-lg max-w-md w-full p-8 text-center">
+    <!-- Header -->
+    <div class="mb-6">
+      <img src="https://tutorprovide.com/assets/register-CoqQKL-U.png" class="w-24 mx-auto mb-3" alt="Logo">
+      <h2 class="text-3xl font-bold text-gray-800">Verify OTP</h2>
+      <p class="text-gray-500 mt-2">Enter the 4-digit code sent to your mobile number</p>
+    </div>
+
+    <!-- OTP Inputs -->
+    <div class="flex justify-center gap-4 mb-6">
+      <input type="text" maxlength="1" class="otp-box w-14 h-14 border-2 border-gray-300 rounded-xl text-center text-xl font-semibold focus:border-orange-500 focus:outline-none transition">
+      <input type="text" maxlength="1" class="otp-box w-14 h-14 border-2 border-gray-300 rounded-xl text-center text-xl font-semibold focus:border-orange-500 focus:outline-none transition">
+      <input type="text" maxlength="1" class="otp-box w-14 h-14 border-2 border-gray-300 rounded-xl text-center text-xl font-semibold focus:border-orange-500 focus:outline-none transition">
+      <input type="text" maxlength="1" class="otp-box w-14 h-14 border-2 border-gray-300 rounded-xl text-center text-xl font-semibold focus:border-orange-500 focus:outline-none transition">
+    </div>
+
+    <!-- Timer -->
+    <p id="timer" class="text-gray-500 mb-6 text-sm">Resend OTP in <span id="countdown" class="text-orange-500 font-semibold">30</span>s</p>
+
+    <!-- Verify Button -->
+    <button id="verifyBtn" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition">
+      Verify
+    </button>
+
+    <!-- Resend -->
+    <p class="text-sm text-gray-600 mt-6">
+      Didn’t receive code? 
+      <button id="resendBtn" class="text-orange-600 font-semibold hover:underline" disabled>Resend OTP</button>
+    </p>
+  </div>
+
+  <script>
+    // Auto-focus next input
+    const inputs = document.querySelectorAll(".otp-box");
+    inputs.forEach((input, index) => {
+      input.addEventListener("input", (e) => {
+        if (e.target.value.length === 1 && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !e.target.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+
+    // Countdown Timer
+    let timeLeft = 30;
+    const countdown = document.getElementById("countdown");
+    const resendBtn = document.getElementById("resendBtn");
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      countdown.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        resendBtn.disabled = false;
+        document.getElementById("timer").textContent = "You can resend the OTP now";
+      }
+    }, 1000);
+
+    resendBtn.addEventListener("click", () => {
+      resendBtn.disabled = true;
+      timeLeft = 30;
+      document.getElementById("timer").innerHTML = 'Resend OTP in <span id="countdown" class="text-orange-500 font-semibold">30</span>s';
+      const countdownSpan = document.getElementById("countdown");
+
+      const newTimer = setInterval(() => {
+        timeLeft--;
+        countdownSpan.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(newTimer);
+          resendBtn.disabled = false;
+          document.getElementById("timer").textContent = "You can resend the OTP now";
+        }
+      }, 1000);
+    });
+
+    // Verify Button Action
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const code = Array.from(inputs).map(i => i.value).join("");
+      if (code.length === 4) {
+        alert("✅ OTP Verified Successfully!");
+        window.location.href = "dashboard.html"; // change target page here
+      } else {
+        alert("❌ Please enter a valid 4-digit OTP");
+      }
+    });
+  </script>
+</body>
+</html>

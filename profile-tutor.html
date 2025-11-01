@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Setting - Tutor Provide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.0.0/remixicon.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-green-50">
+ <div class="flex h-screen">
+         <!-- Mobile Navbar -->
+  <div class="md:hidden flex items-center justify-between p-2 bg-white shadow">
+
+    <button id="menu-btn" class="text-2xl text-gray-600 focus:outline-none absolute top-5 z-40">
+      <i class="ri-menu-line"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="fixed md:static top-0 left-0 w-64 bg-white shadow-lg h-full overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-50">
+    <div class="p-6">
+      <!-- Logo + Info -->
+      <div class="flex items-center gap-2 mb-8">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+          <i class="ri-book-open-line text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-gray-800">Tutor</h1>
+          <p class="text-xs text-gray-500">Bangladesh</p>
+        </div>
+      </div>
+
+      <!-- Tutor ID -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-4 mb-6">
+        <p class="text-sm text-gray-600 mb-2">Tutor ID</p>
+        <p class="font-bold text-blue-600 mb-3">T-15184</p>
+        <span class="inline-block bg-gray-800 text-white text-xs px-3 py-1 rounded-full">Inactive</span>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="space-y-2">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-600 rounded-lg font-medium">
+          <i class="ri-dashboard-line text-lg"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="tutor-posts.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-file-list-line text-lg"></i>
+          <span>Posted Tuition</span>
+        </a>
+        <a href="Payments.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-wallet-line text-lg"></i>
+          <span>Payments</span>
+        </a>
+        <a href="profile-tutor.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-user-settings-line text-lg"></i>
+          <span>Profile Setting</span>
+        </a>
+        <a href="feedback.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-feedback-line text-lg"></i>
+          <span>Feedback</span>
+        </a>
+        <a href="https://www.facebook.com/prominent.tuition?mibextid=rS40aB7S9Ucbxw6v" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition">
+          <i class="ri-chat-3-line text-lg"></i>
+          <span>Live Chat</span>
+        </a>
+      </nav>
+
+      <!-- Footer Profile -->
+      <div class="mt-8 pt-6 border-t">
+        <div class="bg-blue-50 rounded-lg p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">N</div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Nahian Lab</p>
+              <p class="text-xs text-gray-500">ID: T-15184</p>
+            </div>
+          </div>
+          <a href="#" class="text-blue-600 text-sm font-medium hover:text-blue-700">View Profile →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay (for mobile) -->
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-40 hidden z-40"></div>
+
+
+    <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+  </script>
+       <!DOCTYPE html>
+
+
+    <script>
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.remove('hidden');
+        }
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+        }
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            if (input.type === "password") input.type = "text";
+            else input.type = "password";
+        }
+    </script>
+
+<div class="flex flex-col md:flex-row min-h-screen">
+    <!-- Sidebar Placeholder -->
+    <div class="hidden md:block w-64 bg-white border-r border-gray-200"></div>
+
+    <!-- Main Content -->
+    <div class="flex-1 overflow-y-auto">
+        <!-- Header -->
+        <div class="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex justify-between items-center sticky top-0 z-20">
+            <div class="flex items-center gap-2 text-gray-600 text-sm md:text-base flex-wrap">
+                <a href="dashboard.html" class="hover:text-blue-600">Dashboard</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span class="text-gray-400">Tutor Profile</span>
+            </div>
+            <button class="relative p-2 text-gray-600 hover:text-blue-600">
+                <i class="ri-notification-line text-2xl"></i>
+                <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="p-4 md:p-8">
+
+            <!-- Back Button -->
+            <a href="dashboard.html" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6">
+                <i class="ri-arrow-left-line"></i>
+                <span>Back</span>
+            </a>
+
+            <!-- Profile Header -->
+            <div class="bg-white rounded-lg shadow-md p-4 md:p-8 mb-8 flex flex-col md:flex-row gap-6 md:gap-8">
+                <!-- Left Section -->
+                <div class="flex-1 flex flex-col md:flex-row gap-4 md:gap-6">
+                    <img src="/placeholder.svg?height=100&width=100" alt="Profile" class="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-blue-500 object-cover self-center md:self-start">
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Nahian Lab</h1>
+                        <p class="text-gray-600 mb-2 text-sm md:text-base">Since : <span class="text-blue-600 font-semibold">October 27, 2025</span></p>
+                        <div class="inline-block bg-gray-800 text-white px-3 py-1 rounded text-xs md:text-sm font-semibold mb-3">Not Verified</div>
+                        <p class="text-gray-600 text-sm md:text-base">Tutor ID : <span class="font-semibold text-blue-600">T-15184</span></p>
+                    </div>
+                </div>
+
+                <!-- Middle Section -->
+                <div class="flex-1 flex flex-col justify-between">
+                    <div class="text-sm md:text-base">
+                        <p class="text-gray-600 mb-1">Phone</p>
+                        <p class="font-semibold text-gray-800 mb-4">+8801682558605</p>
+                        <p class="text-gray-600 mb-1">Institute</p>
+                        <p class="font-semibold text-gray-800 mb-4">N/A</p>
+                        <p class="text-gray-600 mb-1">Address</p>
+                        <p class="font-semibold text-gray-800">-</p>
+                    </div>
+                </div>
+
+                <!-- Right Section (Profile Completion) -->
+                <div class="flex-1 flex flex-col items-center md:items-center">
+                    <p class="text-orange-600 font-bold text-lg mb-2 text-center">PROFILE COMPLETION</p>
+                    <div class="w-28 h-28 md:w-32 md:h-32 rounded-full border-8 border-gray-200 flex items-center justify-center relative">
+                        <div class="absolute inset-0 rounded-full border-8 border-transparent border-t-orange-500 border-r-orange-500" style="transform: rotate(-45deg);"></div>
+                        <span class="text-2xl md:text-3xl font-bold text-orange-600">16%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col md:flex-row gap-4 mb-8">
+                <a href="edit-profile.html" class="flex-1 bg-gradient-to-r from-green-400 to-green-500 text-white font-semibold py-3 rounded-lg hover:shadow-lg transition text-center flex justify-center items-center gap-2">
+                    <i class="ri-edit-line"></i>Edit Tutor Profile
+                </a>
+                <button onclick="openPasswordModal()" class="flex-1 bg-gradient-to-r from-green-400 to-green-500 text-white font-semibold py-3 rounded-lg hover:shadow-lg transition flex justify-center items-center gap-2">
+                    <i class="ri-lock-line"></i>Change Password
+                </button>
+                <button class="flex-1 bg-gradient-to-r from-orange-400 to-orange-500 text-white font-semibold py-3 rounded-lg hover:shadow-lg transition flex justify-center items-center gap-2">
+                    <i class="ri-download-line"></i>Download CV
+                </button>
+            </div>
+
+            <!-- Sections Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- About Me -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">About Me</h2>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">To obtain a dynamic career through hard working along with the best use of my knowledge in a competitive environment, in a well reputed institution which is individually different and better than the best ones in the present world and willing to build up an Excellent Career with responsibility.</p>
+                </div>
+
+                <!-- Educational Information -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Educational Information</h2>
+                    <p class="text-gray-600 text-sm md:text-base">No information available</p>
+                </div>
+            </div>
+
+            <!-- Tuition Related Information -->
+            <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Tuition Related Information</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                    <div><p class="text-orange-600 font-semibold mb-1">Preferable Divisions</p><p class="text-gray-600">-</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Preferable Districts</p><p class="text-gray-600">-</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Preareable Area</p><p class="text-gray-600">-</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Preferable Categories</p><p class="text-gray-600">-</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Preferable Classes</p><p class="text-gray-600">-</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Preferable Subject</p><p class="text-gray-600">-</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Day per Week</p><p class="text-gray-600">days/week</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Expected Salary</p><p class="text-gray-600">NEGOTIABLE ৳</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Hourly Salary</p><p class="text-gray-600">NEGOTIABLE ৳</p></div>
+                    <div><p class="text-orange-600 font-semibold mb-1">Tutoring Experience</p><p class="text-gray-600">-</p></div>
+                </div>
+            </div>
+
+            <!-- Personal / Emergency / Social / Identity sections -->
+            <!-- Make all sections responsive similar to above using grid-cols-1 sm:grid-cols-2 md:grid-cols-3 or 2 depending on content -->
+
+        </div>
+    </div>
+</div>
+
+<!-- Password Change Modal -->
+<div id="passwordModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-lg shadow-2xl p-6 w-full max-w-md">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Update Password</h2>
+            <button onclick="closePasswordModal()" class="text-gray-500 hover:text-gray-700">
+                <i class="ri-close-line text-2xl"></i>
+            </button>
+        </div>
+        <form class="space-y-4">
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Current Password</label>
+                <div class="relative">
+                    <input type="password" id="currentPass" placeholder="Enter Current Password" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                    <button type="button" onclick="togglePassword('currentPass')" class="absolute right-3 top-2.5 text-gray-500">
+                        <i class="ri-eye-line"></i>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">New Password</label>
+                <div class="relative">
+                    <input type="password" id="newPass" placeholder="Enter New Password" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                    <button type="button" onclick="togglePassword('newPass')" class="absolute right-3 top-2.5 text-gray-500">
+                        <i class="ri-eye-line"></i>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Confirm New Password</label>
+                <div class="relative">
+                    <input type="password" id="confirmPass" placeholder="Confirm New Password" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                    <button type="button" onclick="togglePassword('confirmPass')" class="absolute right-3 top-2.5 text-gray-500">
+                        <i class="ri-eye-line"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex gap-3 mt-6 flex-col md:flex-row">
+                <button type="button" onclick="closePasswordModal()" class="flex-1 bg-gray-300 text-gray-800 font-semibold py-2 rounded-lg hover:bg-gray-400 transition">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold py-2 rounded-lg hover:shadow-lg transition">
+                    Update Password
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <script>
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.remove('hidden');
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+        }
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+
+        document.getElementById('passwordModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePasswordModal();
+            }
+        });
+    </script>
+</body>
+</html>

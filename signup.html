@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Tutor Provide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gradient-to-br from-orange-50 to-yellow-100 min-h-screen flex items-center justify-center p-4">
+
+  
+  <div class="bg-white rounded-2xl shadow-lg max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+    
+    <!-- Left Section -->
+    <div class="bg-orange-100 flex flex-col justify-center items-center p-8">
+      <img src="https://tutorprovide.com/assets/register-CoqQKL-U.png" alt="Tutor Register" class="w-64 md:w-72">
+      <h2 class="text-2xl font-bold mt-4 text-gray-700">Welcome 👋</h2>
+      <p class="text-gray-600 text-center mt-2">Please <span class="text-orange-500 font-semibold">Register</span> with the required information.</p>
+    </div>
+
+    <!-- Right Section -->
+    <div class="p-8 flex flex-col justify-center">
+      <h2 class="text-xl font-semibold mb-4 text-center text-gray-700">Choose Yourself</h2>
+      <div class="flex justify-center gap-6 mb-6">
+        <button id="guardianBtn" class="flex flex-col items-center border-2 border-gray-200 rounded-xl px-4 py-3 w-32 transition hover:border-orange-400">
+          <img src="https://tutorprovide.com/assets/gurdian-qZ8bYXOc.png" class="w-12 mb-2" alt="">
+          <span class="font-medium text-gray-700">Guardian</span>
+        </button>
+        <button id="tutorBtn" class="flex flex-col items-center border-2 border-gray-200 rounded-xl px-4 py-3 w-32 transition hover:border-orange-400">
+          <img src="https://tutorprovide.com/assets/tutor-BHAB1J5X.png" class="w-12 mb-2" alt="">
+          <span class="font-medium text-gray-700">Tutor</span>
+        </button>
+      </div>
+
+      <form id="signupForm" class="space-y-4">
+        <input type="text" id="name" placeholder="Full Name" class="w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+           <input type="e-mail" id="e-mail" placeholder="info@gmail.com" class="w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+        <input type="tel" id="phone" placeholder="+8801XXXXXXXXX" class="w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+        
+        <select id="gender" class="w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+          <option value="" disabled selected>Select Gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+
+        <input type="password" id="password" placeholder="Password" class="w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" class="w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+        
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="terms" required>
+          <label for="terms" class="text-sm text-gray-600">I agree to <span class="text-orange-500 font-semibold">Terms & Conditions</span></label>
+        </div>
+
+        <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 rounded-lg transition">Sign Up</button>
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-3">
+        Already have an account? 
+        <a href="login.html" class="text-orange-500 font-medium">Login now</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    let selectedRole = null;
+    const guardianBtn = document.getElementById("guardianBtn");
+    const tutorBtn = document.getElementById("tutorBtn");
+
+    guardianBtn.addEventListener("click", () => {
+      selectedRole = "guardian";
+      guardianBtn.classList.add("border-orange-500");
+      tutorBtn.classList.remove("border-orange-500");
+    });
+
+    tutorBtn.addEventListener("click", () => {
+      selectedRole = "tutor";
+      tutorBtn.classList.add("border-orange-500");
+      guardianBtn.classList.remove("border-orange-500");
+    });
+
+    document.getElementById("signupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!selectedRole) {
+        Swal.fire("Please select your role!", "", "warning");
+        return;
+      }
+
+      const phone = document.getElementById("phone").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        Swal.fire("Passwords do not match!", "", "error");
+        return;
+      }
+
+      // Generate OTP
+      const otp = Math.floor(100000 + Math.random() * 900000);
+
+      // Store user info
+      localStorage.setItem("userRole", selectedRole);
+      localStorage.setItem("phone", phone);
+      localStorage.setItem("otpCode", otp);
+
+      // Sweet popup success
+      Swal.fire({
+        icon: "success",
+        title: "Registration Successful!",
+        text: "Redirecting to OTP verification...",
+        timer: 1800,
+        showConfirmButton: false
+      });
+
+      setTimeout(() => {
+        window.location.href = "otp.html";
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
